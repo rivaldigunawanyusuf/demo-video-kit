@@ -1,0 +1,25 @@
+# Python virtual environments and downloaded ONNX models
+.venv/
+__pycache__/
+*.pyc
+models/
+
+# Node dependencies and TypeScript build output
+node_modules/
+*.tsbuildinfo
+
+# Generated media, browser auth state, and caches
+out/
+public/audio/
+public/audio_*/
+public/footage/
+.playwright-auth/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# OS artifacts
+.DS_Store
+*.log
