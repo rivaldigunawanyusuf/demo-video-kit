@@ -6,15 +6,16 @@
   "brand": {
     "name": "YourProduct",
     "tagline": "Clear one-line value proposition.",
-    "descriptor": "Product Category  |  Release 2026",
+    "descriptor": "github.com/your-org/your-product",
     "subtitle": "Deterministic engineering workflows built natively inside your stack.",
     "logoFile": "brand/logo.png",
     "hook": {
       "eyebrow": "THE PROBLEM TODAY",
       "headline": "2026 Shift",
       "subhead": "State the urgent industry or user constraint in one sharp line.",
-      "calloutCode": "KEY METRIC",
-      "calloutTitle": "Concrete bottleneck your product solves",
+      "calloutCode": "CORE ACRONYM / KEY METRIC",
+      "calloutTitle": "ACRONYM: Plain-English Expansion",
+      "calloutNote": "One short sentence explaining what this means for non-specialists.",
       "beat2TitleTop": "Manual bottlenecks & silent drift",
       "beat2TitleAccent": "slow every engineering release.",
       "card1Eyebrow": "BOTTLENECK 01",
@@ -32,9 +33,9 @@
       "gaugeLabel": "Failure / Defect Rate",
       "gaugeSource": "Verified Benchmark",
       "specStrip": [
-        { "label": "DEPLOYMENT", "value": "Zero External Egress" },
-        { "label": "LATENCY", "value": "Sub-second Checks" },
-        { "label": "RELEASE", "value": "v1.0.0 Production" }
+        { "label": "DEPLOYMENT", "value": "Zero External Egress", "flex": 0.85, "mono": false },
+        { "label": "LATENCY", "value": "Sub-second Checks", "flex": 0.9, "mono": false },
+        { "label": "OPEN SOURCE (APACHE-2.0)", "value": "github.com/your-org/your-product", "flex": 2.25, "mono": true }
       ]
     },
     "outro": {
@@ -57,7 +58,17 @@
         { "label": "VERSION", "value": "v1.0.0", "flex": 0.7 },
         { "label": "LICENSE", "value": "Apache-2.0", "flex": 0.8 },
         { "label": "REPOSITORY", "value": "github.com/your-org/your-product", "flex": 2.3 }
-      ]
+      ],
+      "citations": {
+        "researchTitle": "EMPIRICAL RESEARCH CITATIONS",
+        "researchItems": [
+          "Author et al. (2026), Paper Title · Venue · DOI: 10.xxxx/xxxxx"
+        ],
+        "standardsTitle": "STANDARDS & REFERENCES",
+        "standardsItems": [
+          "Replace with applicable regulations, standards, or benchmark reports."
+        ]
+      }
     }
   },
   "beatPhrases": {

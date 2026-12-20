@@ -1,6 +1,6 @@
 # Engineering Principles & Rules for Automated Demo Videos
 
-These six rules come directly from real production failures and fixes encountered while shipping high-stakes product demo videos. Treat them as hard invariants.
+These nine rules come directly from real production failures and fixes encountered while shipping high-stakes product demo videos. Treat them as hard invariants.
 
 ---
 
@@ -63,4 +63,53 @@ A clean build exit code does not prove a demo video looks or sounds right. Befor
 1. **Stream audit (`ffprobe`):** Confirm `1920x1080`, `30 fps`, `h264`, `yuv420p`, `aac 48kHz stereo`, and duration below the platform cap.
 2. **Jitter audit (PSNR):** Confirm steady live frames score `> 60 dB` between consecutive frames.
 3. **Sync audit (Whisper onset):** Measure `cue.start - heard.start` on `scene_01` of the final rendered MP4 (target mean `0.00s` to `+0.18s`).
-4. **Visual spot-check:** Extract frames at `t = 0.5s` (video thumbnail/cover), key intro beats, a live scene showing chapter plate + telemetry flag + caption, and the closing card. Inspect every extracted PNG for clipped text, dark square icon edges, overlapping overlays, or unintended colors.
+4. **Visual spot-check:** Extract frames at `t = 0.5s` (video thumbnail/cover), hero reveal Beat 4 (single-line URL), unclipped live modal/popup frames, a transition midpoint into the outro bumper (zero ghosting), and the closing card (single-line URL + readable citations above subtitles). Inspect every extracted PNG for clipped text, dark square icon edges, overlapping overlays, or unintended colors.
+
+---
+
+## Rule 7: Calm Transition Pacing & Clean `fadeblack` Separation
+
+Crossfading bright white UI screenshots directly into dark keynote title cards with `fade` or `smoothleft` produces ugly double-exposure ghosting where white headings collide with tables. Starting the next sentence immediately without breathing room feels rushed and exhausting.
+
+- Always append **`TAIL_BREATH_SEC = 0.45s`** of silent tail padding to the end of every scene before transitioning.
+- Use **`fadeblack`** (`XFADE_SEC = 0.55s`) for all scene boundaries so light product screens dip cleanly to obsidian before dark motion cards enter.
+- Prepend a **`1.0s` `ChapterStinger`** before the **Outro** as well (not just live scenes), delaying outro narration with exact `adelay=1000|1000` so frame `0` of `OutroCard` locks 1:1 with the narration start while viewers get a comfortable ~`1.45s` breath.
+- Keep `apad=pad_dur=1.8` on hook scenes so tail silence never cuts off before the transition completes.
+
+---
+
+## Rule 8: Commercial-First Narrative & Plain-English Acronym Onboarding
+
+Technical judges and everyday viewers both engage faster with a tight product advertisement than a dry feature changelog.
+
+- **Explain core domain acronyms upfront:** Expand and define the central term in plain English in both spoken Beat 1 and frame-0 typography (for example `CAPA: Corrective & Preventive Action` + one-line definition).
+- **Lead with benefits and real data, not jargon walls:** Keep verified statistics upfront (`932,791` PRs, `29.5%` defect rate, effective dates), tell viewers *why* it matters in simple sentences, and place low-level API/table/flag names on crisp visual HUD flags and spec strips.
+- **Target punchy pacing (`~3:30` to `4:15`):** Tighter narration holds viewer attention and leaves a huge safety buffer under `5:00` competition limits.
+- **Always show citations at the end:** When opening with empirical stats or regulations, dedicate `>= 8s` on the closing card to exact DOIs and standard identifiers.
+
+---
+
+## Rule 9: Live Screencast Pre-Audit & Anti-Clipping Gate
+
+Never discover a clipped popover or incomplete live action after a 4-minute final render.
+
+- **Inspect raw `clip_XX.mp4` frames first:** Extract before/after frames from every live capture before invoking `render_hybrid.mjs`.
+- **Fix host container clipping at the source:** Small popup iframes clip tables and action buttons. Switch cramped popups to a large modal container in the app manifest, redeploy, and re-record cleanly.
+- **Ensure idempotent start states and trim pre-roll:** Reset demo records before starting the visual action (or trim setup pre-roll via FFmpeg `-ss/-t`) so viewers immediately see the clean `Before -> Action -> After` sequence.
+- **Match speed clamp to commercial pacing:** Allow live clip `speedRatio` up to `1.70` so faster ad-style narration never cuts off the final click or result state.
+
+---
+
+## Failure-to-Fix Reference Matrix
+
+| Observed Failure | Root Cause | Permanent Mechanical Fix |
+| :--- | :--- | :--- |
+| Dizzying 1px left/right UI shake | Per-frame `scale=...:eval=frame` + integer `crop` | Static pixel-locked `scale/pad`; verify PSNR `> 60 dB` |
+| Subtitles appear before spoken voice | Even duration split or early Whisper onsets | `faster-whisper` forced alignment + `SHIFT = +0.12s` + `adelay=1000` |
+| Dark square boxes around 3D icons | Unmasked generated PNG background | `isolation: 'isolate'` + `mixBlendMode: 'screen'` + radial CSS mask |
+| Generic "AI slop" cover & pills | Fading from black, `borderRadius: 9999`, teal-on-navy | Branded frame-0 (`opacity: 1`), sharp Swiss callouts & hairline strips |
+| Clipped Confluence/host popup iframe | Host `viewportContainer: popup` too narrow | Switch to `viewportContainer: modal` + `viewportSize: large`; pre-audit raw clip |
+| Repo URL wraps onto 2 lines | Strip too narrow (`1120px`) without `nowrap` | Widen strip to `1280px`, `flex: 2.25`, `whiteSpace: 'nowrap'` |
+| Text ghosts over bright Jira UI | `fade`/`smoothleft` crossfade directly over white UI | `fadeblack` (`0.55s`) at every scene boundary |
+| Rushed, breathless scene jumps | Zero tail silence and missing Outro bumper | `TAIL_BREATH_SEC = 0.45s` + `1.0s` Outro `ChapterStinger` |
+| Viewers cannot verify stats/sources | Opening stats cited with no closing references | 2-column Citations & Standards panel on Outro Beat 3 (`>= 8s` dwell) |

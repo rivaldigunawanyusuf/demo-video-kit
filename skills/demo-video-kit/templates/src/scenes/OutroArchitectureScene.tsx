@@ -13,6 +13,12 @@ export interface OutroBrandConfig {
     nodes: { label: string; sub: string; color: string }[];
     closingTagline: string;
     closingStrip: { label: string; value: string; flex?: number }[];
+    citations?: {
+      researchTitle: string;
+      researchItems: string[];
+      standardsTitle: string;
+      standardsItems: string[];
+    };
   };
 }
 
@@ -110,7 +116,7 @@ export const OutroArchitectureScene: React.FC<OutroArchitectureSceneProps> = ({ 
           {brand.outro.nodes.slice(0, 4).map((n, i) => {
             const pos = NODE_POSITIONS[i];
             return (
-              <div key={n.label} style={{ position: 'absolute', left: pos.x - 210, top: pos.y - 68, width: 420, height: 136, padding: '0 28px', borderRadius: 8, backgroundColor: 'rgba(15,23,42,0.92)', border: '1px solid rgba(226,232,240,0.14)', borderLeft: `4px solid ${n.color}`, display: 'flex', flexDirection: 'column', justifyContent: 'center', opacity: nodeSpring }}>
+              <div key={n.label} style={{ position: 'absolute', left: pos.x - 220, top: pos.y - 68, width: 440, height: 136, padding: '0 28px', borderRadius: 8, backgroundColor: 'rgba(15,23,42,0.92)', border: '1px solid rgba(226,232,240,0.14)', borderLeft: `4px solid ${n.color}`, display: 'flex', flexDirection: 'column', justifyContent: 'center', opacity: nodeSpring }}>
                 <div style={{ fontSize: 25, fontWeight: 700, color: '#FFFFFF' }}>{n.label}</div>
                 <div style={{ fontFamily: MONO_STACK, fontSize: 15, color: n.color, marginTop: 8 }}>{n.sub}</div>
               </div>
@@ -120,20 +126,37 @@ export const OutroArchitectureScene: React.FC<OutroArchitectureSceneProps> = ({ 
       )}
 
       {b3Op > 0.01 && (
-        <AbsoluteFill style={{ opacity: b3Op, background: 'radial-gradient(circle at 50% 42%, #0D2958 0%, #080D18 72%)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 56 }}>
-          {brand.logoFile && <Img src={staticFile(brand.logoFile)} style={{ width: 108, height: 108, borderRadius: 24, marginBottom: 24 }} />}
-          <div style={{ fontSize: 88, fontWeight: 800, letterSpacing: '-0.04em', color: '#FFFFFF', opacity: b3Text }}>{brand.name}</div>
-          <div style={{ fontSize: 32, fontWeight: 500, color: '#93C5FD', marginTop: 8, opacity: b3Text }}>{brand.outro.closingTagline}</div>
-          <div style={{ position: 'relative', width: 1120, marginTop: 40, display: 'flex', borderTop: '1px solid rgba(226,232,240,0.20)', borderBottom: '1px solid rgba(226,232,240,0.20)', backgroundColor: 'rgba(8,13,24,0.52)', opacity: b3Text }}>
+        <AbsoluteFill style={{ opacity: b3Op, background: 'radial-gradient(circle at 50% 42%, #0D2958 0%, #080D18 72%)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 92 }}>
+          {brand.logoFile && <Img src={staticFile(brand.logoFile)} style={{ width: 86, height: 86, borderRadius: 20, marginBottom: 18 }} />}
+          <div style={{ fontSize: 74, fontWeight: 800, letterSpacing: '-0.04em', color: '#FFFFFF', opacity: b3Text, lineHeight: 1.02 }}>{brand.name}</div>
+          <div style={{ fontSize: 28, fontWeight: 500, color: '#93C5FD', marginTop: 8, opacity: b3Text }}>{brand.outro.closingTagline}</div>
+          <div style={{ position: 'relative', width: 1160, marginTop: 26, display: 'flex', borderTop: '1px solid rgba(226,232,240,0.20)', borderBottom: '1px solid rgba(226,232,240,0.20)', backgroundColor: 'rgba(8,13,24,0.56)', opacity: b3Text }}>
             <div style={{ position: 'absolute', top: -1, left: 0, width: 8, height: 8, borderTop: '2px solid #60A5FA', borderLeft: '2px solid #60A5FA' }} />
             <div style={{ position: 'absolute', bottom: -1, right: 0, width: 8, height: 8, borderBottom: '2px solid #60A5FA', borderRight: '2px solid #60A5FA' }} />
             {brand.outro.closingStrip.map((col, idx) => (
-              <div key={col.label} style={{ flex: col.flex ?? 1, padding: '15px 26px', textAlign: 'center', borderLeft: idx === 0 ? 'none' : '1px solid rgba(226,232,240,0.16)' }}>
-                <div style={{ fontFamily: MONO_STACK, fontSize: 12, letterSpacing: '0.14em', color: '#93C5FD', marginBottom: 6 }}>{col.label}</div>
-                <div style={{ fontFamily: MONO_STACK, fontSize: 16, fontWeight: 600, color: '#F8FAFC' }}>{col.value}</div>
+              <div key={col.label} style={{ flex: col.flex ?? 1, padding: '13px 24px', textAlign: 'center', borderLeft: idx === 0 ? 'none' : '1px solid rgba(226,232,240,0.16)' }}>
+                <div style={{ fontFamily: MONO_STACK, fontSize: 11.5, letterSpacing: '0.14em', color: '#93C5FD', marginBottom: 5 }}>{col.label}</div>
+                <div style={{ fontFamily: MONO_STACK, fontSize: 16, fontWeight: 600, color: '#F8FAFC', whiteSpace: 'nowrap' }}>{col.value}</div>
               </div>
             ))}
           </div>
+          {brand.outro.citations && (
+            <div style={{ width: 1160, marginTop: 22, display: 'flex', borderRadius: 4, backgroundColor: 'rgba(15,23,42,0.78)', border: '1px solid rgba(226,232,240,0.14)', borderTop: '2px solid #60A5FA', padding: '14px 22px', gap: 22, opacity: b3Text }}>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontFamily: MONO_STACK, fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', color: '#93C5FD', marginBottom: 6 }}>{brand.outro.citations.researchTitle}</div>
+                {brand.outro.citations.researchItems.map((line) => (
+                  <div key={line} style={{ fontSize: 12.5, color: '#CBD5E1', lineHeight: 1.48, marginTop: 3 }}>{line}</div>
+                ))}
+              </div>
+              <div style={{ width: 1, backgroundColor: 'rgba(226,232,240,0.16)', flexShrink: 0 }} />
+              <div style={{ flex: 1 }}>
+                <div style={{ fontFamily: MONO_STACK, fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', color: '#93C5FD', marginBottom: 6 }}>{brand.outro.citations.standardsTitle}</div>
+                {brand.outro.citations.standardsItems.map((line) => (
+                  <div key={line} style={{ fontSize: 12.5, color: '#CBD5E1', lineHeight: 1.48, marginTop: 3 }}>{line}</div>
+                ))}
+              </div>
+            </div>
+          )}
         </AbsoluteFill>
       )}
 

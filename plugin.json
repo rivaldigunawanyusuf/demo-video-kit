@@ -1,7 +1,7 @@
 {
   "name": "demo-video-kit",
   "displayName": "Demo Video Kit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "logo": "assets/logo.svg",
   "description": "100% local, zero-cost product demo video production skill and templates: Kokoro-82M (Apache-2.0) voiceover, faster-whisper subtitle alignment, Playwright 1080p capture, and hybrid Remotion + FFmpeg 30fps motion pipeline.",
   "author": {

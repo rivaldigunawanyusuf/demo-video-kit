@@ -91,3 +91,25 @@ const ICON_MASK = 'radial-gradient(circle at 50% 50%, #000 48%, transparent 72%)
 - **Mono stack:** `ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace`
 - Use `fontVariantNumeric: 'tabular-nums'` on counters, percentages, and chapter numbers so animated count-ups never jitter horizontally.
 - Subtitle bar: `22px` to `23px`, weight `500`, `borderRadius: 4`, `borderBottom: '3px solid #0C66E4'`, max width `1440px` to `1540px`.
+
+---
+
+## 6. Anchor Covers, Single-Line URLs & Closing Citations
+
+### A. Persistent Single-Line Repository URL
+Display the repository or product URL on **all 3 anchor covers** (frame-0 opening lockup, hero reveal Beat 4, and closing card Beat 3). Always enforce `whiteSpace: 'nowrap'` and give the URL column sufficient width (`width: 1280px`, `flex: 2.25` on a 3-column strip) so long GitHub paths never break onto two lines.
+
+### B. 3-Line Frame-0 Acronym Definition Callout
+When introducing a domain acronym on frame `0`, use the Swiss Left-Spine Callout with three layers:
+1. Small uppercase mono reference tag (for example `#1 REGULATION CITATION`).
+2. Bold acronym expansion (for example `CAPA: Corrective & Preventive Action`).
+3. Plain-English one-sentence explanation (`15px`, `#CBD5E1`) readable in under 3 seconds.
+
+### C. Closing Citations & References Footer (`>= 8s` Dwell)
+Place a sharp 2-column obsidian plate (`width: 1160px`, `borderRadius: 4`, `borderTop: '2px solid #60A5FA'`, `padding: '14px 22px'`) directly beneath the Beat 3 Hairline Spec Strip:
+- Left column: **Empirical Research Citations** (authors, year, title, venue, DOI).
+- Right column: **Standards & Regulatory References** (effective dates, clause numbers).
+- Reserve `paddingBottom: 92px` on Beat 3 so the footer clears the bottom subtitle strip cleanly.
+
+### D. Constellation Node Card Width
+Size 4-node ecosystem constellation cards to **`width: 440px`** (centered at `x - 220`) so mono subtitle descriptions sit on a single crisp line without orphan word wraps.

@@ -1,6 +1,6 @@
 # demo-video-kit
 
-**100% local, zero-cost, copyright-safe product demo video production skill & plugin (`v1.1.0`)** powered by **Kokoro-82M ONNX (Apache-2.0)** voiceover, **faster-whisper** verbatim subtitle alignment, **Playwright** 1080p live screen capture, and a **hybrid Remotion + FFmpeg** 30fps motion pipeline.
+**100% local, zero-cost, copyright-safe product demo video production skill & plugin (`v1.2.0`)** powered by **Kokoro-82M ONNX (Apache-2.0)** voiceover, **faster-whisper** verbatim subtitle alignment, **Playwright** 1080p live screen capture, and a **hybrid Remotion + FFmpeg** 30fps motion pipeline.
 
 Designed to load **strictly on demand** (zero always-on rule overhead) across **Antigravity**, **Claude Code**, **Codex**, and any `SKILL.md`-compatible agent.
 

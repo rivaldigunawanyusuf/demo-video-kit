@@ -14,6 +14,7 @@ export interface BrandConfig {
     subhead: string;
     calloutCode: string;
     calloutTitle: string;
+    calloutNote?: string;
     beat2TitleTop: string;
     beat2TitleAccent: string;
     card1Eyebrow: string;
@@ -30,7 +31,7 @@ export interface BrandConfig {
     gaugeRange: string;
     gaugeLabel: string;
     gaugeSource: string;
-    specStrip: { label: string; value: string }[];
+    specStrip: { label: string; value: string; flex?: number; mono?: boolean }[];
   };
 }
 
@@ -141,7 +142,7 @@ export const HookCoverScene: React.FC<HookCoverSceneProps> = ({ brand, cues, bea
               <div style={{ width: 1, height: 42, backgroundColor: 'rgba(226,232,240,0.22)', marginInline: 4 }} />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 <div style={{ fontSize: 17, fontWeight: 600, color: '#F1F5F9' }}>{brand.tagline}</div>
-                <div style={{ fontFamily: MONO_STACK, fontSize: 14, color: '#94A3B8' }}>{brand.descriptor}</div>
+                <div style={{ fontFamily: MONO_STACK, fontSize: 13.5, color: '#93C5FD', whiteSpace: 'nowrap' }}>{brand.descriptor}</div>
               </div>
             </div>
             <div style={{ width: 680, height: 1, background: 'linear-gradient(90deg, rgba(96,165,250,0.55) 0%, rgba(226,232,240,0.12) 70%, transparent 100%)', marginBottom: 40 }} />
@@ -172,7 +173,10 @@ export const HookCoverScene: React.FC<HookCoverSceneProps> = ({ brand, cues, bea
               >
                 <div style={{ position: 'absolute', top: -1, right: -1, width: 8, height: 8, borderTop: '2px solid rgba(239,68,68,0.65)', borderRight: '2px solid rgba(239,68,68,0.65)' }} />
                 <div style={{ fontFamily: MONO_STACK, fontSize: 13, fontWeight: 600, letterSpacing: '0.12em', color: '#FCA5A5' }}>{brand.hook.calloutCode}</div>
-                <div style={{ fontSize: 22, fontWeight: 700, color: '#FFFFFF' }}>{brand.hook.calloutTitle}</div>
+                <div style={{ fontSize: 23, fontWeight: 700, color: '#FFFFFF' }}>{brand.hook.calloutTitle}</div>
+                {brand.hook.calloutNote && (
+                  <div style={{ fontSize: 15, color: '#CBD5E1', lineHeight: 1.35 }}>{brand.hook.calloutNote}</div>
+                )}
               </div>
             </div>
           </div>
@@ -250,14 +254,14 @@ export const HookCoverScene: React.FC<HookCoverSceneProps> = ({ brand, cues, bea
             {brand.name}
           </div>
           <div style={{ fontSize: 28, fontWeight: 500, color: '#CBD5E1', marginTop: 10, opacity: b4Word }}>{brand.subtitle}</div>
-          {/* Architectural Hairline Spec Strip (zero rounded capsule pill) */}
-          <div style={{ position: 'relative', width: 900, marginTop: 38, display: 'flex', borderTop: '1px solid rgba(226,232,240,0.20)', borderBottom: '1px solid rgba(226,232,240,0.20)', backgroundColor: 'rgba(8,13,24,0.56)', opacity: b4Word }}>
+          {/* Architectural Hairline Spec Strip (zero rounded capsule pill, single-line URLs) */}
+          <div style={{ position: 'relative', width: 1280, marginTop: 38, display: 'flex', borderTop: '1px solid rgba(226,232,240,0.20)', borderBottom: '1px solid rgba(226,232,240,0.20)', backgroundColor: 'rgba(8,13,24,0.56)', opacity: b4Word }}>
             <div style={{ position: 'absolute', top: -1, left: 0, width: 8, height: 8, borderTop: '2px solid #60A5FA', borderLeft: '2px solid #60A5FA' }} />
             <div style={{ position: 'absolute', bottom: -1, right: 0, width: 8, height: 8, borderBottom: '2px solid #60A5FA', borderRight: '2px solid #60A5FA' }} />
             {brand.hook.specStrip.map((item, idx) => (
-              <div key={item.label} style={{ flex: 1, padding: '16px 28px', textAlign: 'center', borderLeft: idx === 0 ? 'none' : '1px solid rgba(226,232,240,0.16)' }}>
+              <div key={item.label} style={{ flex: item.flex ?? 1, padding: '16px 24px', textAlign: 'center', borderLeft: idx === 0 ? 'none' : '1px solid rgba(226,232,240,0.16)' }}>
                 <div style={{ fontFamily: MONO_STACK, fontSize: 12, letterSpacing: '0.14em', color: '#93C5FD', marginBottom: 6 }}>{item.label}</div>
-                <div style={{ fontSize: 19, fontWeight: 600, color: '#FFFFFF' }}>{item.value}</div>
+                <div style={{ fontFamily: item.mono ? MONO_STACK : FONT_STACK, fontSize: item.mono ? 15 : 19, fontWeight: 600, color: '#FFFFFF', whiteSpace: 'nowrap' }}>{item.value}</div>
               </div>
             ))}
           </div>

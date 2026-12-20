@@ -17,7 +17,8 @@ import { bundle } from '@remotion/bundler';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 
 const STUDIO_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const XFADE_SEC = 0.35;
+const XFADE_SEC = 0.55;
+const TAIL_BREATH_SEC = 0.45;
 const STINGER_SEC = 1.0;
 
 const CHAPTER_ACCENTS = {
@@ -27,6 +28,7 @@ const CHAPTER_ACCENTS = {
   '04': '#818CF8',
   '05': '#60A5FA',
   '06': '#EF4444',
+  '07': '#60A5FA',
 };
 
 function parseOpt(flag, fallback) {
@@ -100,17 +102,16 @@ async function main() {
       continue;
     }
 
-    if (scene.type === 'hook' || scene.type === 'outro') {
-      const compId = scene.type === 'hook' ? 'HookCard' : 'OutroCard';
-      const segDur = audioDur + (idx < vo.scenes.length - 1 ? XFADE_SEC : 0.25);
+    if (scene.type === 'hook') {
+      const segDur = audioDur + TAIL_BREATH_SEC + XFADE_SEC;
       const totalFrames = Math.ceil(segDur * fps);
       const rawVideo = path.join(buildDir, `${scene.id}_motion.mp4`);
       const scCaps = capsAll[scene.id] || { cues: [], beats: [] };
 
-      console.log(`[render] Rendering ${compId} (${totalFrames} frames / ${segDur.toFixed(2)}s)...`);
+      console.log(`[render] Rendering HookCard (${totalFrames} frames / ${segDur.toFixed(2)}s)...`);
       const comp = await selectComposition({
         serveUrl,
-        id: compId,
+        id: 'HookCard',
         browserExecutable,
         inputProps: {
           brand: vo.brand,
@@ -135,11 +136,92 @@ async function main() {
       ffmpeg([
         '-i', rawVideo,
         '-i', audioPath,
-        '-filter_complex', `[1:a]apad=pad_dur=0.8,atrim=0:${segDur.toFixed(3)}[aout]`,
+        '-filter_complex', `[1:a]apad=pad_dur=1.8,atrim=0:${segDur.toFixed(3)}[aout]`,
         '-map', '0:v', '-map', '[aout]',
         '-c:v', 'copy',
         '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2',
         '-t', segDur.toFixed(3),
+        segMp4,
+      ]);
+      segmentFiles.push(segMp4);
+      segmentDurs.push(probeDuration(segMp4));
+      continue;
+    }
+
+    if (scene.type === 'outro') {
+      const stingerMp4 = path.join(buildDir, `${scene.id}_stinger.mp4`);
+      const accentColor = CHAPTER_ACCENTS[scene.chapterNumber] || '#60A5FA';
+      const outroDur = audioDur + 0.65;
+      const totalSegDur = STINGER_SEC + outroDur;
+      const totalFrames = Math.ceil(outroDur * fps);
+      const rawVideo = path.join(buildDir, `${scene.id}_motion.mp4`);
+      const scCaps = capsAll[scene.id] || { cues: [], beats: [] };
+
+      console.log(`[render] Rendering ${scene.id}: 1.0s ChapterStinger + OutroCard (${totalFrames} frames / ${totalSegDur.toFixed(2)}s)...`);
+      const stingerComp = await selectComposition({
+        serveUrl,
+        id: 'ChapterStinger',
+        browserExecutable,
+        inputProps: {
+          logoFile: vo.brand?.logoFile || '',
+          chapterNumber: scene.chapterNumber,
+          chapterTitle: scene.chapterTitle,
+          accentColor,
+        },
+      });
+      await renderMedia({
+        composition: stingerComp,
+        serveUrl,
+        codec: 'h264',
+        crf: 18,
+        pixelFormat: 'yuv420p',
+        outputLocation: stingerMp4,
+        browserExecutable,
+        chromiumOptions: { gl: 'angle' },
+        concurrency: 4,
+        muted: true,
+        logLevel: 'error',
+      });
+
+      const comp = await selectComposition({
+        serveUrl,
+        id: 'OutroCard',
+        browserExecutable,
+        inputProps: {
+          brand: vo.brand,
+          cues: scCaps.cues,
+          beats: (scCaps.beats || []).map((b) => b ?? 0),
+          durationFrames: totalFrames,
+        },
+      });
+      await renderMedia({
+        composition: { ...comp, durationInFrames: totalFrames },
+        serveUrl,
+        codec: 'h264',
+        crf: 18,
+        pixelFormat: 'yuv420p',
+        outputLocation: rawVideo,
+        browserExecutable,
+        chromiumOptions: { gl: 'angle' },
+        concurrency: 4,
+        muted: true,
+        logLevel: 'error',
+      });
+
+      ffmpeg([
+        '-i', stingerMp4,
+        '-i', rawVideo,
+        '-i', audioPath,
+        '-filter_complex', [
+          `[0:v]fps=30,scale=1920:1080,format=yuv420p,setsar=1[stg]`,
+          `[1:v]fps=30,scale=1920:1080,format=yuv420p,setsar=1,tpad=stop_mode=clone:stop_duration=1[outro]`,
+          `[stg][outro]concat=n=2:v=1:a=0,trim=0:${totalSegDur.toFixed(3)},setpts=PTS-STARTPTS[vout]`,
+          `[2:a]adelay=${Math.round(STINGER_SEC * 1000)}|${Math.round(STINGER_SEC * 1000)},apad=pad_dur=1.5,atrim=0:${totalSegDur.toFixed(3)}[aout]`,
+        ].join(';'),
+        '-map', '[vout]', '-map', '[aout]',
+        '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p',
+        '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2',
+        '-t', totalSegDur.toFixed(3),
         segMp4,
       ]);
       segmentFiles.push(segMp4);
@@ -178,7 +260,7 @@ async function main() {
     const scCaps = capsAll[scene.id] || { cues: [], hud: [] };
     const cues = scCaps.cues || [];
     const hud = scCaps.hud || [];
-    const liveDur = audioDur + XFADE_SEC;
+    const liveDur = audioDur + TAIL_BREATH_SEC + XFADE_SEC;
     const hudAt = (tm) => hud.find((h) => tm >= h.start && tm < h.end) || { text: '', tone: 'blue' };
 
     const renderOverlay = async (name, caption, badge) => {
@@ -225,7 +307,7 @@ async function main() {
     const totalSegDur = STINGER_SEC + liveDur;
     const clipPath = path.join(STUDIO_DIR, 'public', scene.clipFile);
     const clipDur = probeDuration(clipPath);
-    const speedRatio = Math.min(1.42, Math.max(0.55, clipDur / liveDur));
+    const speedRatio = Math.min(1.70, Math.max(0.55, clipDur / liveDur));
 
     const inputArgs = ['-i', stingerMp4, '-i', clipPath];
     for (const ov of ovPngs) inputArgs.push('-i', ov.png);
@@ -262,10 +344,9 @@ async function main() {
     segmentDurs.push(probeDuration(segMp4));
   }
 
-  console.log('\n[render] Stitching segments with 0.35s xfade transitions & cobalt progress bar...');
+  console.log('\n[render] Stitching segments with 0.55s fadeblack transitions & cobalt progress bar...');
   const xfadeInputs = [];
   for (const f of segmentFiles) xfadeInputs.push('-i', f);
-  const transitions = ['fade', 'smoothleft'];
   let cumDur = segmentDurs[0];
   const vFilters = [];
   const aFilters = [];
@@ -275,7 +356,7 @@ async function main() {
     const offset = Math.max(0.1, cumDur - XFADE_SEC);
     const outV = i === segmentFiles.length - 1 ? 'vx' : `v${i}`;
     const outA = i === segmentFiles.length - 1 ? 'aout' : `a${i}`;
-    vFilters.push(`[${prevV}][${i}:v]xfade=transition=${transitions[(i - 1) % 2]}:duration=${XFADE_SEC}:offset=${offset.toFixed(3)}[${outV}]`);
+    vFilters.push(`[${prevV}][${i}:v]xfade=transition=fadeblack:duration=${XFADE_SEC}:offset=${offset.toFixed(3)}[${outV}]`);
     aFilters.push(`[${prevA}][${i}:a]acrossfade=d=${XFADE_SEC}:c1=tri:c2=tri[${outA}]`);
     prevV = outV;
     prevA = outA;
