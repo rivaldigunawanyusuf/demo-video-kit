@@ -1,15 +1,19 @@
 ---
 name: demo-video-kit
-description: Produce broadcast-clean, zero-cost, copyright-safe 1080p product demo videos locally using Kokoro-82M ONNX (Apache-2.0) voiceover, faster-whisper verbatim subtitle alignment, Playwright live screen capture, and a hybrid Remotion + FFmpeg 30fps rendering pipeline.
+description: Produce broadcast-clean, zero-cost, copyright-safe 1080p product demo videos locally using Kokoro-82M ONNX (Apache-2.0) voiceover, faster-whisper verbatim subtitle alignment, Playwright live screen capture, and a hybrid Remotion + FFmpeg 30fps rendering pipeline. Use on demand when asked to create, re-render, or upgrade a product demo video, hackathon pitch video, or technical walkthrough MP4.
 license: Apache-2.0
 ---
 
 # demo-video-kit Agent Skill
 
-Follow this exact 6-stage pipeline whenever asked to produce or upgrade a product demo video, hackathon pitch video, or technical walkthrough MP4. Read `docs/PRINCIPLES_AND_RULES.md` and `docs/VISUAL_DESIGN_SYSTEM.md` for detailed rationale and CSS recipes.
+Follow this exact 6-stage pipeline whenever asked to produce or upgrade a product demo video, hackathon pitch video, or technical walkthrough MP4. Consult the bundled references only as needed:
+
+- [references/principles-and-rules.md](references/principles-and-rules.md) (audio-first, sync, hybrid render, jitter, rights, QA invariants)
+- [references/tools-tech-and-skills.md](references/tools-tech-and-skills.md) (runtimes, Kokoro voice recipes, libraries, companion skills)
+- [references/visual-design-system.md](references/visual-design-system.md) ("Precision Swiss Blueprint" anti-slop rules and CSS recipes)
 
 ## Stage 1: Scaffold Isolated Workspace
-1. Copy `templates/` into `<project>/video-studio/` and ensure `.venv/`, `models/`, `node_modules/`, `out/`, `.playwright-auth/`, `.env`, `public/audio/`, and `public/footage/` are gitignored.
+1. Copy `templates/` (inside this skill directory) into `<project>/video-studio/` and ensure `.venv/`, `models/`, `node_modules/`, `out/`, `.playwright-auth/`, `.env`, `public/audio/`, and `public/footage/` are gitignored.
 2. Verify `node` (`>= 22`), `python3` (`3.10+`), `ffmpeg`, and `ffprobe` exist on `PATH`.
 3. Create `.venv` and install `requirements.txt` (`kokoro-onnx`, `soundfile`, `faster-whisper`, `numpy`).
 4. Run `npm install` and install Playwright Chromium.
@@ -36,7 +40,7 @@ Follow this exact 6-stage pipeline whenever asked to produce or upgrade a produc
 4. **Preservation rule:** Never overwrite manually recorded `public/footage/clip_XX.mp4` files unless `--force` is explicitly passed.
 
 ## Stage 5: Visual System & Hybrid Render (`scripts/render_hybrid.mjs`)
-1. Follow **Precision Swiss Blueprint** rules (`docs/VISUAL_DESIGN_SYSTEM.md`):
+1. Follow **Precision Swiss Blueprint** rules ([references/visual-design-system.md](references/visual-design-system.md)):
    - Branded **frame-0 cover**: product logo, wordmark, and descriptor visible at `opacity: 1` from frame `0` (never fade Beat 1 in from black).
    - **Zero rounded capsule pills** (`borderRadius: 9999`) on text badges, chapter markers, or footer metadata. Use **Swiss Left-Spine Callouts**, **Architectural Hairline Spec Strips**, **rectangular broadcast chapter plates**, and **sharp right-spine telemetry flags**.
    - Avoid cliché translucent dark-teal/emerald/mint-on-navy color palettes; use disciplined Obsidian (`#080D18`), Slate (`rgba(15,23,42,0.92)`), Cobalt (`#0C66E4`/`#60A5FA`/`#93C5FD`), Platinum (`#CBD5E1`), Indigo (`#818CF8`), Gold (`#F59E0B`), and Crimson (`#EF4444`).

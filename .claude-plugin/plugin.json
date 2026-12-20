@@ -1,0 +1,26 @@
+{
+  "name": "demo-video-kit",
+  "version": "1.1.0",
+  "description": "100% local, zero-cost product demo video production skill and templates: Kokoro-82M (Apache-2.0) voiceover, faster-whisper subtitle alignment, Playwright 1080p capture, and hybrid Remotion + FFmpeg 30fps motion pipeline.",
+  "author": {
+    "name": "Rivaldi Gunawan Yusuf",
+    "url": "https://github.com/rivaldigunawanyusuf"
+  },
+  "homepage": "https://github.com/rivaldigunawanyusuf/demo-video-kit",
+  "repository": "https://github.com/rivaldigunawanyusuf/demo-video-kit",
+  "license": "Apache-2.0",
+  "keywords": [
+    "demo-video",
+    "product-demo",
+    "hackathon-video",
+    "remotion",
+    "ffmpeg",
+    "kokoro-onnx",
+    "text-to-speech",
+    "faster-whisper",
+    "playwright",
+    "subtitles",
+    "motion-graphics",
+    "apache-2.0"
+  ]
+}

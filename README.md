@@ -1,18 +1,20 @@
 # demo-video-kit
 
-**100% local, zero-cost, copyright-safe product demo video production kit** powered by **Kokoro-82M ONNX (Apache-2.0)** voiceover, **faster-whisper** verbatim subtitle alignment, **Playwright** 1080p live screen capture, and a **hybrid Remotion + FFmpeg** 30fps motion pipeline.
+**100% local, zero-cost, copyright-safe product demo video production skill & plugin (`v1.1.0`)** powered by **Kokoro-82M ONNX (Apache-2.0)** voiceover, **faster-whisper** verbatim subtitle alignment, **Playwright** 1080p live screen capture, and a **hybrid Remotion + FFmpeg** 30fps motion pipeline.
 
-Built for hackathon submissions, SaaS launch demos, technical walkthroughs, and autonomous AI coding agents that need repeatable, jitter-free, broadcast-mastered MP4 output without paying for cloud TTS licenses or background music.
+Designed to load **strictly on demand** (zero always-on rule overhead) across **Antigravity**, **Claude Code**, **Codex**, and any `SKILL.md`-compatible agent.
 
 ---
 
 ## Quick Navigation
 
-- [Agent Skill (`SKILL.md`)](SKILL.md)
-- [Engineering Principles & Rules](docs/PRINCIPLES_AND_RULES.md)
-- [Tools, Tech Stack & Companion Skills](docs/TOOLS_TECH_AND_SKILLS.md)
-- [Visual Design System ("Precision Swiss Blueprint")](docs/VISUAL_DESIGN_SYSTEM.md)
-- [Starter Templates (`templates/`)](templates/)
+- [Agent Skill (`SKILL.md`)](skills/demo-video-kit/SKILL.md)
+- [Engineering Principles & Rules](skills/demo-video-kit/references/principles-and-rules.md)
+- [Tools, Tech Stack & Companion Skills](skills/demo-video-kit/references/tools-tech-and-skills.md)
+- [Visual Design System ("Precision Swiss Blueprint")](skills/demo-video-kit/references/visual-design-system.md)
+- [Starter Templates (`templates/`)](skills/demo-video-kit/templates/)
+- [Installation (Multi-Agent)](#installation)
+- [Changelog](CHANGELOG.md)
 - [Apache-2.0 License](LICENSE)
 
 ---
@@ -29,19 +31,49 @@ flowchart LR
     E --> G["Final H.264 MP4<br/>+ Automated QA Gate"]
 ```
 
-1. **Audio-first narration:** Synthesize mastered `-16 LUFS` `48kHz` stereo MP3s locally with Kokoro-82M voice embedding blends (`55% af_bella + 45% af_heart`). Zero recurring API cost and safe for commercial and promotional use.
-2. **Verbatim subtitle & beat sync:** Transcribe each MP3 with `faster-whisper` (`base.en` int8) via FFmpeg PCM decoding, align exact script words with pronunciation aliases, and shift cues `+0.12s` so captions never lead the voice.
-3. **Pixel-locked 1080p live capture:** Record real product interactions via Playwright (`1920x1080`, `115%` CSS zoom), transcode to 30fps H.264, and preserve manual clips unless `--force` is passed.
-4. **Hybrid Remotion + FFmpeg render (~4 min total):** Use Remotion GPU motion (`gl: 'angle'`, `concurrency: 4`) for multi-beat intro/outro scenes and 1.0s chapter bumpers, export transparent PNG overlays, and composite pixel-locked video with FFmpeg `xfade` and exact `adelay=1000` audio alignment.
-5. **Automated QA gate:** Assert codec/resolution/duration limits via `ffprobe`, steady-frame consecutive PSNR (`> 60 dB`, zero jitter), subtitle onset lag, and extract spot-check frames including `t = 0.5s`.
+---
+
+## Installation
+
+`demo-video-kit` ships **no always-on `rules/AGENTS.md`**, so it stays completely idle until you explicitly ask to create, re-render, or audit a product demo video.
+
+### Agent Skills CLI (Universal)
+
+```bash
+npx skills add rivaldigunawanyusuf/demo-video-kit
+```
+
+### Antigravity Plugin CLI
+
+```bash
+agy plugin install https://github.com/rivaldigunawanyusuf/demo-video-kit
+```
+
+### Manual On-Demand Symlinks (Shared Across Claude Code, Codex & Antigravity)
+
+Clone the repository once, then link `skills/demo-video-kit` into your central skills directory and each agent:
+
+```bash
+git clone https://github.com/rivaldigunawanyusuf/demo-video-kit.git
+
+# Central shared skill folder
+ln -sfn "$(pwd)/demo-video-kit/skills/demo-video-kit" ~/.agents/skills/demo-video-kit
+
+# Claude Code, Codex, and Antigravity (all on-demand)
+ln -sfn ../../.agents/skills/demo-video-kit ~/.claude/skills/demo-video-kit
+ln -sfn ../../.agents/skills/demo-video-kit ~/.codex/skills/demo-video-kit
+ln -sfn ../../../.agents/skills/demo-video-kit ~/.gemini/config/skills/demo-video-kit
+```
+
+To update later, run `git pull --ff-only origin main` inside your clone.
 
 ---
 
-## Quickstart (Copy into Any Project)
+## Quickstart (Copy Template into Any Project)
 
 ```bash
 # 1. Copy starter workspace into your project (keep it gitignored if private)
-cp -R templates video-studio
+cp -R skills/demo-video-kit/templates video-studio
 cd video-studio
 
 # 2. Install Python TTS + Whisper alignment inside an isolated venv
@@ -64,11 +96,11 @@ Requires **Node.js `>= 22`**, **Python `3.10+`**, and **`ffmpeg` / `ffprobe`** o
 
 ---
 
-## How to Invoke This Repo from Any AI Agent
+## Usage Prompt
 
-Point your coding agent (Claude Code, Cursor, Codex, Antigravity, etc.) directly at this repository:
+Once installed or symlinked, invoke the skill naturally in any agent session:
 
-> Read `https://raw.githubusercontent.com/rivaldigunawanyusuf/demo-video-kit/main/SKILL.md` and `docs/PRINCIPLES_AND_RULES.md`, scaffold a `video-studio/` workspace from `templates/`, write a crisp technical `VO_SCRIPT.json` for this project, generate local Kokoro-82M voiceover (`af_bella` 55% + `af_heart` 45%), align Whisper captions, record real 1080p product footage via Playwright, render with the hybrid Remotion + FFmpeg pipeline, and pass every `audit_video.mjs` check (zero pills, branded frame-0 cover, zero jitter, subtitles synced).
+> Use `demo-video-kit` to build a `< 5:00` 1080p product demo video for this project using local Kokoro-82M (Apache-2.0) narration (`af_bella` 55% + `af_heart` 45%), Whisper-aligned verbatim captions, Playwright live screen captures, branded frame-0 cover, zero rounded capsule pills, pixel-locked zero-jitter footage, and the `audit_video.mjs` gate.
 
 ---
 
@@ -76,33 +108,41 @@ Point your coding agent (Claude Code, Cursor, Codex, Antigravity, etc.) directly
 
 ```text
 .
-├── LICENSE                              # Verbatim Apache License 2.0
-├── README.md                            # Overview, architecture, and quickstart
-├── SKILL.md                             # Reusable AI agent skill definition
-├── docs/
-│   ├── PRINCIPLES_AND_RULES.md          # Non-negotiable audio, sync, render, and QA laws
-│   ├── TOOLS_TECH_AND_SKILLS.md         # Full inventory of tools, libraries, models, and skills
-│   └── VISUAL_DESIGN_SYSTEM.md          # "Precision Swiss Blueprint" anti-slop visual rules
-└── templates/
-    ├── package.json
-    ├── requirements.txt
-    ├── tsconfig.json
-    ├── scripts/
-    │   ├── tts_kokoro.py                # Local Kokoro-82M Apache-2.0 blender + mastering
-    │   ├── align_captions.py            # faster-whisper forced alignment (+0.12s shift)
-    │   ├── record_playwright.example.mjs# 1920x1080 Playwright live capture starter
-    │   ├── render_hybrid.mjs            # 30fps hybrid Remotion + FFmpeg compositor
-    │   └── audit_video.mjs              # ffprobe, PSNR jitter, sync & frame extractor
-    └── src/
-        ├── index.ts
-        ├── Root.tsx
-        ├── VO_SCRIPT.example.json
-        └── scenes/
-            ├── Subtitle.ts
-            ├── HookCoverScene.tsx       # Branded frame-0 cover + 4-beat problem/reveal
-            ├── ChapterStinger.tsx       # 1.0s L-bracket chapter bumper
-            ├── SceneOverlay.tsx         # Broadcast chapter plate + right-spine telemetry flag
-            └── OutroArchitectureScene.tsx # 3-beat architecture, constellation, closing card
+├── .claude-plugin/
+│   └── plugin.json                          # Claude Code plugin manifest (v1.1.0)
+├── assets/
+│   └── logo.svg                             # Neutral plugin emblem
+├── skills/
+│   └── demo-video-kit/
+│       ├── SKILL.md                         # On-demand agent skill specification
+│       ├── references/
+│       │   ├── principles-and-rules.md      # Audio-first, sync, render, jitter & QA laws
+│       │   ├── tools-tech-and-skills.md     # Full catalog of tools, models & skills
+│       │   └── visual-design-system.md      # "Precision Swiss Blueprint" anti-slop rules
+│       └── templates/
+│           ├── package.json
+│           ├── requirements.txt
+│           ├── tsconfig.json
+│           ├── scripts/
+│           │   ├── tts_kokoro.py            # Local Kokoro-82M Apache-2.0 blender + mastering
+│           │   ├── align_captions.py        # faster-whisper forced alignment (+0.12s shift)
+│           │   ├── record_playwright.example.mjs
+│           │   ├── render_hybrid.mjs        # 30fps hybrid Remotion + FFmpeg compositor
+│           │   └── audit_video.mjs          # ffprobe, PSNR jitter, sync & frame extractor
+│           └── src/
+│               ├── index.ts
+│               ├── Root.tsx
+│               ├── VO_SCRIPT.example.json
+│               └── scenes/
+│                   ├── Subtitle.ts
+│                   ├── HookCoverScene.tsx
+│                   ├── ChapterStinger.tsx
+│                   ├── SceneOverlay.tsx
+│                   └── OutroArchitectureScene.tsx
+├── CHANGELOG.md
+├── LICENSE                                  # Verbatim Apache License 2.0
+├── README.md
+└── plugin.json                              # Primary plugin manifest (v1.1.0)
 ```
 
 ---
