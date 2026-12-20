@@ -1,0 +1,28 @@
+{
+  "name": "demo-video-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tts": ".venv/bin/python scripts/tts_kokoro.py",
+    "align": ".venv/bin/python scripts/align_captions.py",
+    "record": "node scripts/record_playwright.example.mjs",
+    "render": "node scripts/render_hybrid.mjs",
+    "audit": "node scripts/audit_video.mjs",
+    "typecheck": "npx tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.289",
+    "@remotion/cli": "4.0.289",
+    "@remotion/renderer": "4.0.289",
+    "playwright": "^1.51.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "4.0.289"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "typescript": "^5.8.3"
+  }
+}

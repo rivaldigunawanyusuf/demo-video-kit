@@ -1,0 +1,115 @@
+{
+  "project": "YourProduct",
+  "fps": 30,
+  "maxTotalDurationSec": 285.0,
+  "transitionPadSec": 0.35,
+  "brand": {
+    "name": "YourProduct",
+    "tagline": "Clear one-line value proposition.",
+    "descriptor": "Product Category  |  Release 2026",
+    "subtitle": "Deterministic engineering workflows built natively inside your stack.",
+    "logoFile": "brand/logo.png",
+    "hook": {
+      "eyebrow": "THE PROBLEM TODAY",
+      "headline": "2026 Shift",
+      "subhead": "State the urgent industry or user constraint in one sharp line.",
+      "calloutCode": "KEY METRIC",
+      "calloutTitle": "Concrete bottleneck your product solves",
+      "beat2TitleTop": "Manual bottlenecks & silent drift",
+      "beat2TitleAccent": "slow every engineering release.",
+      "card1Eyebrow": "BOTTLENECK 01",
+      "card1Title": "Superficial status checks",
+      "card1Body": "Teams close issues without verifying underlying root causes or invariants.",
+      "card2Eyebrow": "BOTTLENECK 02",
+      "card2Title": "Outdated documentation",
+      "card2Body": "Specs change silently while linked workflows stay out of sync.",
+      "metricEyebrow": "MEASURED IMPACT",
+      "metricNumber": 932791,
+      "metricLabel": "Events analyzed in benchmark study",
+      "metricSource": "Source: Replace with verified primary citation",
+      "gaugeValue": 29.5,
+      "gaugeRange": "24.2%-29.5%",
+      "gaugeLabel": "Failure / Defect Rate",
+      "gaugeSource": "Verified Benchmark",
+      "specStrip": [
+        { "label": "DEPLOYMENT", "value": "Zero External Egress" },
+        { "label": "LATENCY", "value": "Sub-second Checks" },
+        { "label": "RELEASE", "value": "v1.0.0 Production" }
+      ]
+    },
+    "outro": {
+      "archEyebrow": "NATIVE ARCHITECTURE",
+      "archTitleTop": "Zero Fragile Glue.",
+      "archTitleAccent": "Built for Production.",
+      "archRows": [
+        { "key": "RUNTIME", "val": "Isolated cloud-native execution" },
+        { "key": "STORAGE", "val": "Single-statement transactional SQL" },
+        { "key": "SECURITY", "val": "Zero hardcoded secrets or external leaks" }
+      ],
+      "nodes": [
+        { "label": "Automation", "sub": "event-driven triggers", "color": "#A5B4FC" },
+        { "label": "API / MCP", "sub": "typed tool surface", "color": "#60A5FA" },
+        { "label": "Traceability", "sub": "verified link graph", "color": "#CBD5E1" },
+        { "label": "Audit Ready", "sub": "SHA-256 integrity", "color": "#FCD34D" }
+      ],
+      "closingTagline": "Build with context. Ship with confidence.",
+      "closingStrip": [
+        { "label": "VERSION", "value": "v1.0.0", "flex": 0.7 },
+        { "label": "LICENSE", "value": "Apache-2.0", "flex": 0.8 },
+        { "label": "REPOSITORY", "value": "github.com/your-org/your-product", "flex": 2.3 }
+      ]
+    }
+  },
+  "beatPhrases": {
+    "scene_01": ["manual bottlenecks", "at the same time", "meet yourproduct"],
+    "scene_04": ["everything connects", "yourproduct turns"]
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "type": "hook",
+      "chapterNumber": "00",
+      "chapterTitle": "THE PROBLEM & SOLUTION",
+      "clipFile": null,
+      "audioFile": "audio/scene_01.mp3",
+      "text": "Quick question for every engineering team shipping in 2026! Rising complexity demands real verification, not guesswork, because manual bottlenecks and outdated specs slow releases down. At the same time, teams deal with massive automated code volume where subtle defects slip through. Meet YourProduct! It brings deterministic verification straight into your daily workflow.",
+      "hudBadges": []
+    },
+    {
+      "id": "scene_02",
+      "type": "screen",
+      "chapterNumber": "01",
+      "chapterTitle": "CORE WORKFLOW LIVE",
+      "clipFile": "footage/clip_02.mp4",
+      "audioFile": "audio/scene_02.mp3",
+      "text": "Here is the live workflow running end to end! One click seeds realistic sample data, runs every deterministic check in real time, and surfaces exact remediation steps directly inside the interface.",
+      "hudBadges": [
+        { "text": "1-Click Setup", "tone": "blue" },
+        { "text": "Deterministic Checks", "tone": "green" }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "type": "screen",
+      "chapterNumber": "02",
+      "chapterTitle": "VERIFICATION & AUDIT",
+      "clipFile": "footage/clip_03.mp4",
+      "audioFile": "audio/scene_03.mp3",
+      "text": "Every change is recorded in an immutable audit trail. Exporting and verifying the packet locally confirms full integrity, and flipping even one byte immediately flags the exact tampered entry.",
+      "hudBadges": [
+        { "text": "Audit Chain Valid", "tone": "green" },
+        { "text": "Tamper Detected", "tone": "red" }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "type": "outro",
+      "chapterNumber": "03",
+      "chapterTitle": "SHIP WITH CONFIDENCE",
+      "clipFile": null,
+      "audioFile": "audio/scene_04.mp3",
+      "text": "Clean native architecture, zero external clutter, and production ready from day one. Everything connects across automation, APIs, traceability, and audit readiness. YourProduct turns slow compliance paperwork into fast engineering confidence. Build with context. Ship with confidence!",
+      "hudBadges": []
+    }
+  ]
+}
