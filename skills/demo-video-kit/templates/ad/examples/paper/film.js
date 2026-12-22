@@ -1,7 +1,8 @@
 /* A 10-second film in the paper world of lib/paper.js. To use it: cp -R examples/paper/. . (inside ad/).
    Two clocks: t for the camera and the clouds, p (on twos) for everything a hand would move. */
 import { clock } from './lib/cues.js';
-import { around, blink, clouds, cut, ease, floor, go, hero, hops, keys, letters, paperReady, ring, stage, twos } from './lib/paper.js';
+import { blink, ease, go, hops, keys, ring, twos } from './lib/motion.js';
+import { around, clouds, cut, floor, hero, letters, paperReady, stage } from './lib/paper.js';
 
 const cues = await (await fetch('cues.json')).json(), at = clock(cues.grid), END = at(cues.end), $ = (s) => document.querySelector(s);
 const FONT = '800 100px "Bricolage Grotesque Variable"';

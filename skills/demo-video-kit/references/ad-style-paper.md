@@ -2,7 +2,7 @@
 
 A pop-up book that comes alive: cut-outs swing up from the ground, a hero with a face hops through them, and the camera flies between the layers. It suits stories about people, distance, gifts, food, travel and anything that could sound dry (logistics, insurance, paperwork). For speed or luxury, choose another style.
 
-Start: `cp -R examples/paper/. .` inside `ad/`. That gives a finished 10-second film with its own score. The parts are in `lib/paper.js`.
+Start: `cp -R examples/paper/. .` inside `ad/`. That gives a finished 10-second film with its own score. The world is in `lib/paper.js`; movement (`hops`, `keys`, `twos`, `blink`, `ring`) is in `lib/motion.js`, which every style shares.
 
 ## The hero
 
