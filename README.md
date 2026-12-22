@@ -1,6 +1,6 @@
 # demo-video-kit
 
-**100% local, zero-cost, copyright-safe product demo and creative ad video production skill & plugin (`v1.3.0`)** powered by **Kokoro-82M ONNX (Apache-2.0)** voiceover, **faster-whisper** verbatim subtitle alignment, **Playwright** 1080p live screen capture, and a **hybrid Remotion + FFmpeg** 30fps motion pipeline.
+**100% local, zero-cost, copyright-safe product demo and creative ad video production skill & plugin (`v1.4.0`)** powered by **Kokoro-82M ONNX (Apache-2.0)** voiceover, **faster-whisper** verbatim subtitle alignment, **Playwright** 1080p live screen capture, and a **hybrid Remotion + FFmpeg** 30fps motion pipeline.
 
 Designed to load **strictly on demand** (zero always-on rule overhead) across **Antigravity**, **Claude Code**, **Codex**, and any `SKILL.md`-compatible agent.
 
@@ -11,6 +11,7 @@ Designed to load **strictly on demand** (zero always-on rule overhead) across **
 - [Agent Skill (`SKILL.md`)](skills/demo-video-kit/SKILL.md)
 - [Engineering Principles & Rules](skills/demo-video-kit/references/principles-and-rules.md)
 - [Creative Ads Guide](skills/demo-video-kit/references/creative-ads.md)
+- [Ad Style: Paper World](skills/demo-video-kit/references/ad-style-paper.md)
 - [Tools, Tech Stack & Companion Skills](skills/demo-video-kit/references/tools-tech-and-skills.md)
 - [Visual Design System ("Precision Swiss Blueprint")](skills/demo-video-kit/references/visual-design-system.md)
 - [Starter Templates (`templates/`)](skills/demo-video-kit/templates/)
@@ -114,9 +115,11 @@ npx playwright install chromium
 
 npm run voice                                # Record the lines in cues.json
 npm run sheet -- out/a.jpg 4 --every 0.7     # Look at stills of the whole film
-npm run sound && npm run draft               # Quick preview with sound
+npm run sound && npm run draft               # Music, effects and a quick preview
 npm run render && npm run check              # Final file in out/ad.mp4
 ```
+
+For a pop-up paper world with a character and its own music, run `cp -R examples/paper/. .` before `npm run voice`.
 
 ---
 
@@ -144,12 +147,14 @@ For an ad:
 │   └── demo-video-kit/
 │       ├── SKILL.md                         # On-demand agent skill specification
 │       ├── references/
+│       │   ├── ad-style-paper.md            # Ad style: pop-up paper world with a hero
 │       │   ├── creative-ads.md              # Creative ad track: story, motion, sound & checks
 │       │   ├── principles-and-rules.md      # Audio-first, sync, render, jitter & QA laws
 │       │   ├── tools-tech-and-skills.md     # Full catalog of tools, models & skills
 │       │   └── visual-design-system.md      # "Precision Swiss Blueprint" anti-slop rules
 │       └── templates/
 │           ├── ad/                          # Creative ad starter film and its tools
+│           │   └── examples/paper/          # Second starter: paper world with original music
 │           ├── package.json
 │           ├── requirements.txt
 │           ├── tsconfig.json

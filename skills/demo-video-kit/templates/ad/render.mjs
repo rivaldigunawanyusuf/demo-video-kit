@@ -3,14 +3,15 @@
 //   node render.mjs --draft          small and quick; also measures how much each frame moves
 //   node render.mjs                  full quality into out/ad.mp4
 //   node render.mjs --only 18.0-18.7 redo just the parts that touch these seconds, then join again
+//   node render.mjs --resume         carry on after a stop; only for a film that has not changed since
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { openStage, END, FPS, ROOT } from './lib/stage.mjs';
 
 const arg = (f) => { const i = process.argv.indexOf(f); return i < 0 ? null : process.argv[i + 1] || true; };
-const DRAFT = process.argv.includes('--draft'), only = arg('--only');
+const DRAFT = process.argv.includes('--draft'), RESUME = process.argv.includes('--resume'), only = arg('--only');
 const OUT = path.join(ROOT, 'out'), PARTS = path.join(OUT, DRAFT ? 'draft-parts' : 'parts'), MOTION = path.join(OUT, 'motion.json'), MIX = path.join(ROOT, 'audio/mix.wav');
 const TOTAL = Math.round(END * FPS), PART = 60, FULL = 16; // moments averaged per frame while things move fast
 const WORKERS = Math.max(1, Math.min(7, Math.floor(availableParallelism() / 2)));
@@ -29,31 +30,55 @@ if (only) {
   if (!(b > a)) { console.error('Use --only from-to in seconds, for example --only 18.0-18.7'); process.exit(1); }
   if (parts.some((p) => !existsSync(p.file))) { console.error('Run a full render once before using --only.'); process.exit(1); }
   queue = parts.filter((p) => p.from < b && p.to > a);
-} else rmSync(PARTS, { recursive: true }), mkdirSync(PARTS);
+} else if (RESUME) queue = parts.filter((p) => !existsSync(p.file)); // a part gets its name only when it is complete
+else rmSync(PARTS, { recursive: true }), mkdirSync(PARTS);
 queue = [...queue];
 
 const COLOR = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
 const TO_709 = 'in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p';
 const began = Date.now(), stage = await openStage();
 let shots = 0, frames = 0;
-await Promise.all(Array.from({ length: Math.min(WORKERS, queue.length) }, async () => {
-  const p = await stage.openPage();
-  for (let part; (part = queue.shift());) {
-    const n = DRAFT ? 1 : FULL, blur = DRAFT ? '' : `tmix=frames=${n}:weights='${Array(n).fill(1).join(' ')}',select='eq(mod(n\\,${n})\\,${n - 1})',setpts=N/${FPS}/TB,`;
-    const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS * n), '-i', '-', '-vf', `${blur}scale=${DRAFT ? '480:270' : '1920:1080'}:${TO_709}`, '-r', String(FPS), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', DRAFT ? '20' : '9', ...COLOR, part.file], { stdio: ['pipe', 'inherit', 'inherit'] });
-    const closed = new Promise((done, fail) => ff.on('close', (code) => (code ? fail(new Error(`ffmpeg failed on ${part.file}`)) : done())));
-    for (let f = part.from; f < part.to; f++, frames++) {
+const soon = (work) => { let timer; return Promise.race([work, new Promise((_, no) => { timer = setTimeout(() => no(new Error('the page stopped answering')), 30000); })]).finally(() => clearTimeout(timer)); };
+
+async function film(p, part) {
+  const temp = part.file.replace('.mp4', '.temp.mp4');
+  const n = DRAFT ? 1 : FULL, blur = DRAFT ? '' : `tmix=frames=${n}:weights='${Array(n).fill(1).join(' ')}',select='eq(mod(n\\,${n})\\,${n - 1})',setpts=N/${FPS}/TB,`;
+  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS * n), '-i', '-', '-vf', `${blur}scale=${DRAFT ? '480:270' : '1920:1080'}:${TO_709}`, '-r', String(FPS), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', DRAFT ? '20' : '9', ...COLOR, temp], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const closed = new Promise((done, fail) => ff.on('close', (code) => (code ? fail(new Error(`ffmpeg failed on ${part.file}`)) : done())));
+  closed.catch(() => {});
+  ff.stdin.on('error', () => {});
+  try {
+    for (let f = part.from; f < part.to; f++) {
       const m = moments(f);
       // The shutter stays open for half a frame (180 degrees). Calm frames reuse each picture.
       for (let j = 0; j < m; j++, shots++) {
-        const shot = await p.shoot((f + (j * 0.5) / m) / FPS, DRAFT ? 0.25 : 1);
-        for (let r = 0; r < n / m; r++) if (!ff.stdin.write(shot)) await new Promise((ok) => ff.stdin.once('drain', ok));
+        const shot = await soon(p.shoot((f + (j * 0.5) / m) / FPS, DRAFT ? 0.25 : 1));
+        for (let r = 0; r < n / m; r++) if (!ff.stdin.write(shot)) await Promise.race([new Promise((ok) => ff.stdin.once('drain', ok)), closed]);
       }
     }
     ff.stdin.end();
     await closed;
+  } catch (e) { ff.kill('SIGKILL'); throw e; }
+  renameSync(temp, part.file);
+  frames += part.to - part.from;
+}
+
+// One tab out of hundreds hangs now and then. Give that part a fresh browser instead of losing the whole render.
+await Promise.all(Array.from({ length: Math.min(WORKERS, queue.length) }, async () => {
+  let p;
+  for (let part; !stage.problems.size && (part = queue.shift());) {
+    for (let attempt = 1; ; attempt++) {
+      try { p ??= await stage.openPage(); await film(p, part); break; } catch (e) {
+        await p?.close().catch(() => {});
+        p = undefined;
+        const why = e.message.split('\n')[0];
+        if (stage.problems.size) break; // a mistake in the film: another try gives the same mistake
+        if (attempt === 3) { console.error(`Stopped at ${(part.from / FPS).toFixed(1)} s: ${why}\nFinished parts are kept. Continue with: node render.mjs --resume`); process.exit(1); }
+        console.log(`${(part.from / FPS).toFixed(1)} s: ${why}, trying again`);
+      }
+    }
   }
-  await p.close();
+  await p?.close();
 }));
 stage.close();
 if (stage.problems.size) { console.error(`The film has problems, so nothing was joined:\n${[...stage.problems].join('\n')}`); process.exit(1); }

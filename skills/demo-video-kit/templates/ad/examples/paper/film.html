@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Paper world</title>
+<link rel="stylesheet" href="node_modules/@fontsource-variable/bricolage-grotesque/standard.css">
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #123b46 }
+  section { position: absolute; inset: 0; overflow: hidden }
+  #light { position: absolute; inset: 0; background: radial-gradient(ellipse at 42% 34%, rgba(255,240,205,.16), rgba(255,240,205,0) 46%, rgba(10,16,40,.32) 104%) }
+</style>
+<section id="s1" style="background:linear-gradient(#bfe3da,#f3efdc 62%)"></section>
+<section id="s2" style="background:#fff4e0"></section>
+<section id="wipe"></section>
+<div id="light"></div>
+<script>window.ready = new Promise((ok, no) => { window._ok = ok; window._no = no; });</script>
+<script type="module" src="film.js"></script>
+</html>

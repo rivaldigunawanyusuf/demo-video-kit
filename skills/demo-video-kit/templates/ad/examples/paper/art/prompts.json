@@ -1,0 +1,11 @@
+{
+  "url": "https://api.meta.ai/v1/images/generations",
+  "model": "muse-image-2.0",
+  "style": "Handmade papercraft, hand-cut from thick matte construction paper in a few stacked layers, visible paper thickness at the edges, crisp clean silhouettes, soft studio light from the upper left, charming and simple like a high-end stop-motion set. Limited palette: deep teal, soft mint, warm cream, coral red, mustard yellow, ink blue. No text, no letters, no logos, no flags.",
+  "cutout": "Single isolated subject, perfectly straight-on front view, the whole subject visible with margin on all sides, on a completely flat uniform pure chroma green background (#00FF00). Absolutely no green anywhere on the subject. No cast shadow on the background, no floor, no frame.",
+  "images": {
+    "house": { "cutout": true, "prompt": "A small cosy house with a tiled roof, cream walls, a door and two windows with shutters." },
+    "girl": { "cutout": true, "prompt": "The same young woman twice, side by side with a wide gap: on the left standing and waving, on the right kneeling with open arms. Identical face, hair and clothes." },
+    "paper": { "prompt": "Seamless plain warm white construction paper seen from straight above, fine even fibre, no folds, no shadows." }
+  }
+}

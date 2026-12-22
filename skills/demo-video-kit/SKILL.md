@@ -1,6 +1,6 @@
 ---
 name: demo-video-kit
-description: Produce 1080p product videos locally with Kokoro-82M (Apache-2.0) voiceover, in two tracks. Walkthrough - product demo, hackathon pitch or technical walkthrough MP4 with captions, Playwright screen capture and a hybrid Remotion + FFmpeg render. Creative ad - short promo, commercial, launch or teaser film (iklan, promo) with a story, custom illustration, music, sound effects, large motion and real motion blur. Use on demand when asked to create, re-render, or upgrade any of these.
+description: Produce 1080p product videos locally with Kokoro-82M (Apache-2.0) voiceover, in two tracks. Walkthrough - product demo, hackathon pitch or technical walkthrough MP4 with captions, Playwright screen capture and a hybrid Remotion + FFmpeg render. Creative ad - short promo, commercial, launch or teaser film (iklan, promo) with a story, a character, custom illustration, original music, sound effects, large motion and real motion blur. Use on demand when asked to create, re-render, or upgrade any of these.
 license: Apache-2.0
 ---
 
@@ -22,7 +22,8 @@ The rest of this file is the walkthrough track. Follow its exact 6-stage pipelin
 - [references/principles-and-rules.md](references/principles-and-rules.md) (audio-first, sync, hybrid render, jitter, rights, QA invariants)
 - [references/tools-tech-and-skills.md](references/tools-tech-and-skills.md) (runtimes, Kokoro voice recipes, libraries, companion skills)
 - [references/visual-design-system.md](references/visual-design-system.md) ("Precision Swiss Blueprint" anti-slop rules and CSS recipes)
-- [references/creative-ads.md](references/creative-ads.md) (creative ad track: story, motion, scene changes, sound, checks, failure table)
+- [references/creative-ads.md](references/creative-ads.md) (creative ad track: story, motion, scene changes, music, checks, failure table)
+- [references/ad-style-paper.md](references/ad-style-paper.md) (ad style: pop-up paper world with a hero that has a face)
 
 ## Stage 1: Scaffold Isolated Workspace
 1. Copy `templates/` (inside this skill directory) into `<project>/video-studio/` and ensure `.venv/`, `models/`, `node_modules/`, `out/`, `.playwright-auth/`, `.env`, `public/audio/`, and `public/footage/` are gitignored.

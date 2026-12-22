@@ -26,7 +26,8 @@ export async function openStage(problems = new Set()) {
     res.writeHead(200, { 'content-type': TYPES[file.split('.').pop()] || 'application/octet-stream', 'content-length': body.length }).end(body);
   });
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
-  const args = ['--force-color-profile=srgb', '--hide-scrollbars'];
+  // Without the graphics card Chrome silently leaves out parts of a 3D scene.
+  const args = ['--force-color-profile=srgb', '--hide-scrollbars', '--use-gl=angle', '--ignore-gpu-blocklist'];
   // Playwright's own Chromium if it is installed, otherwise the Chrome on this machine.
   const launch = () => chromium.launch({ args }).catch(() => chromium.launch({ args, channel: 'chrome' }));
 
@@ -35,8 +36,11 @@ export async function openStage(problems = new Set()) {
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
     page.on('pageerror', (e) => problems.add(`script error: ${e.message}`));
     page.on('console', (m) => m.type() === 'error' && !m.text().includes('404') && problems.add(m.text()));
-    await page.goto(`http://127.0.0.1:${server.address().port}/film.html`);
-    await Promise.race([page.evaluate(() => window.ready), new Promise((_, no) => setTimeout(() => no(new Error(`film.html never became ready. ${[...problems].join(' | ')}`)), 30000))]);
+    let timer;
+    try {
+      await page.goto(`http://127.0.0.1:${server.address().port}/film.html`);
+      await Promise.race([page.evaluate(() => window.ready), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`film.html never became ready. ${[...problems].join(' | ')}`)), 30000); })]);
+    } catch (e) { await browser.close(); throw e; } finally { clearTimeout(timer); } // a timer left running keeps the tool open for 30 s after its work is done
     const cdp = await page.context().newCDPSession(page);
     return {
       page,

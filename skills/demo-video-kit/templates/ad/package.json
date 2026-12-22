@@ -8,7 +8,8 @@
     "voice": "../.venv/bin/python voice.py",
     "sheet": "node sheet.mjs",
     "draft": "node render.mjs --draft",
-    "sound": "../.venv/bin/python sound.py",
+    "score": "../.venv/bin/python score.py",
+    "sound": "../.venv/bin/python score.py && ../.venv/bin/python sound.py",
     "render": "node render.mjs",
     "check": "../.venv/bin/python check.py"
   },

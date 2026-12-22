@@ -61,7 +61,8 @@ Tips:
 | :--- | :--- | :--- |
 | **GSAP** | Timeline and easing, driven by film time instead of the clock | Free, own "no charge" license |
 | **Playwright + FFmpeg** | Draws every moment and averages up to 16 per frame into motion blur | Apache-2.0, LGPL/GPL |
-| **SciPy + NumPy** | Sound effects from scratch, ducking, tempo detection, cut-outs | BSD-3 |
+| **SciPy + NumPy** | Original music (`score.py`), sound effects from scratch, ducking, tempo detection, cut-outs | BSD-3 |
+| **CSS 3D (`lib/paper.js`)** | Pop-up paper stage with a hero, no 3D library | Apache-2.0, part of this kit |
 | **Bricolage Grotesque** | Starter font, to be replaced with the brand's own | OFL-1.1 |
 
 ---
@@ -75,7 +76,7 @@ For high-impact intro/outro hero illustrations and 3D dark-glass icons, you can 
 - Prompt for pure `#000000` black backgrounds on 3D icons with generous dark margin so `mixBlendMode: 'screen'` plus radial CSS masking removes edges cleanly.
 - Prompt explicitly against text, letters, numbers, logos, and banned colors in generated images.
 - Inspect every generated PNG visually before rendering.
-- For ads, `templates/ad/make_art.py` keeps one style across all pictures and `cut_out.py` removes a flat magenta ground.
+- For ads, `templates/ad/make_art.py` keeps one style across all pictures and `cut_out.py` removes a flat magenta or green ground.
 - Prompts leave your machine: keep client names, people and unreleased products out of them.
 
 ---
@@ -89,3 +90,12 @@ When pairing `demo-video-kit` with AI coding agents, these three skills compleme
 | **`craftkit`** | Minimal-diff discipline, verification-first exit gates, direct active prose, zero em-dashes, and secret hygiene |
 | **`frontend-design`** | Distinctive non-templated visual direction, disciplined palette/type hierarchy, avoiding cliché SaaS-card/eyebrow defaults |
 | **`ui-ux-pro-max`** | Color palette selection, font pairing reference, accessibility contrast checking, and visual consistency |
+
+For ads, these public guides are worth reading for ideas. Nothing in this kit needs them, so ask before installing any:
+
+| Skill | Good for |
+| :--- | :--- |
+| `heygen-com/hyperframes` (motion graphics, product launch video) | Choreography, pacing and what makes motion feel intended |
+| `remotion-dev/skills@remotion-best-practices` | Films built in React with Remotion |
+| `lottiefiles/motion-design-skill@motion-design` | Easing, timing and motion principles |
+| `coreyhaines31/marketingskills@video` | Hooks, offers and calls to action |

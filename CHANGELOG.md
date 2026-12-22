@@ -2,6 +2,21 @@
 
 All notable changes to `demo-video-kit` are documented in this file.
 
+## [1.4.0] - 2026-12-22
+
+### Added
+- **Paper world ad style**: `references/ad-style-paper.md`, the 3D stage in `templates/ad/lib/paper.js` (cut-outs that swing up, standing letters, a hero with a face, cloud scene change) and a finished 10-second film in `templates/ad/examples/paper/`.
+- **Original music**: `score.py` plays a score written in `cues.json`, so an ad no longer needs a licensed song. `npm run sound` runs it first.
+- New rules in `references/creative-ads.md`: open with a life, ask then answer in the same order, let a real product output move the story, end where you began, two clocks for characters, whole-frame tempo, silence before the turn, labelled sample figures, delivery straight to where the person looks.
+- Eight more real failures with their fixes.
+- `render.mjs --resume`, and a second and third try in a fresh browser when a page hangs.
+- `voice.py`: exact pronunciation for names through `say`.
+- `cut_out.py`: green grounds, and `--row` for several poses in one picture.
+
+### Fixed
+- 3D scenes lost parts of large pieces, because Chrome drew them without the graphics card. This also makes rendering faster.
+- `sheet.mjs` waited 30 seconds after its work was done. Four stills now take about 1 second instead of 31.
+
 ## [1.3.0] - 2026-12-22
 
 ### Added
