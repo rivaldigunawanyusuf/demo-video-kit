@@ -7,7 +7,7 @@
  *  - Remotion renderStill transparent PNG overlays (persistent chapter base + per-cue subtitles).
  *  - Pixel-locked 1920x1080 live footage scaling (zero per-frame zoom/crop jitter).
  *  - Exact audio delay (adelay=1000|1000) synchronized with STINGER_SEC = 1.0.
- *  - Continuous cobalt progress bar + 0.35s xfade/acrossfade transitions + ffprobe audit.
+ *  - Continuous cobalt progress bar + 0.55s fadeblack/acrossfade transitions + ffprobe audit.
  */
 import fs from 'node:fs';
 import path from 'node:path';

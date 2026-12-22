@@ -9,7 +9,7 @@ Designed to load **strictly on demand** (zero always-on rule overhead) across **
 ## Quick Navigation
 
 - [Agent Skill (`SKILL.md`)](skills/demo-video-kit/SKILL.md)
-- [Engineering Principles & Rules](skills/demo-video-kit/references/principles-and-rules.md)
+- [Walkthrough Guide](skills/demo-video-kit/references/walkthrough.md)
 - [Creative Ads Guide](skills/demo-video-kit/references/creative-ads.md)
 - [Ad Style: Paper World](skills/demo-video-kit/references/ad-style-paper.md)
 - [Tools, Tech Stack & Companion Skills](skills/demo-video-kit/references/tools-tech-and-skills.md)
@@ -149,9 +149,9 @@ For an ad:
 │       ├── references/
 │       │   ├── ad-style-paper.md            # Ad style: pop-up paper world with a hero
 │       │   ├── creative-ads.md              # Creative ad track: story, motion, sound & checks
-│       │   ├── principles-and-rules.md      # Audio-first, sync, render, jitter & QA laws
 │       │   ├── tools-tech-and-skills.md     # Full catalog of tools, models & skills
-│       │   └── visual-design-system.md      # "Precision Swiss Blueprint" anti-slop rules
+│       │   ├── visual-design-system.md      # Walkthrough look: "Precision Swiss Blueprint"
+│       │   └── walkthrough.md               # Walkthrough track: script, voice, captions, footage, render & checks
 │       └── templates/
 │           ├── ad/                          # Creative ad starter film and its tools
 │           │   └── examples/paper/          # Second starter: paper world with original music

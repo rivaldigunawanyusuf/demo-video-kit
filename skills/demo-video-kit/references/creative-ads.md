@@ -155,7 +155,7 @@ Use three to five kinds in one film, each caused by something on screen:
 6. **`npm run check`.** It listens to every line separately, because a long transcript guesses covered words from the context.
 7. **Say what you could not do.** Sound was measured, not heard, so a person has to listen once.
 
-Deliver with: what the story is, the music credit (or that the score is original), which names and figures are invented, which permissions are needed, and any address that will change after launch. Put the finished file where the person looks first, usually directly in their Downloads folder, and give the full path. A copy deep inside the project is not a delivery.
+Deliver as described in [SKILL.md](../SKILL.md). For an ad, also tell the story in a few lines, give the music credit (or say that the score is original), and name any address that will change after launch.
 
 ## What went wrong, and the fix
 
