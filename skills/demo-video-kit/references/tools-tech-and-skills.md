@@ -1,101 +1,105 @@
-# Tools, Tech Stack & Companion AI Skills
+# Tools and technology
 
-Complete catalog of every tool, runtime, library, model, and skill behind `demo-video-kit`.
+What the kit is made of: every tool, what it does, which version was tested, and its licence. How to use them is in [walkthrough.md](walkthrough.md) and [creative-ads.md](creative-ads.md).
 
----
+`bash setup.sh ad` or `bash setup.sh walkthrough` installs and tests everything on this page that a track needs.
 
-## 1. Core Runtimes & Media CLI
+## How a film is made
 
-| Tool | Recommended Version | Role | License |
+**Creative ad** (`templates/ad/`)
+
+```mermaid
+flowchart LR
+    B["brief.md<br/>story"] --> Q["cues.json<br/>all times"]
+    Q --> V["voice.py<br/>Kokoro"]
+    Q --> M["score.py, sound.py<br/>SciPy"]
+    S["shoot.mjs<br/>Playwright"] --> F
+    A["make_art.py, cut_out.py<br/>image service, Pillow"] --> F
+    Q --> F["film.html, film.js<br/>CSS, SVG, GSAP"]
+    F --> R["review.mjs<br/>words and pace"]
+    R --> N["render.mjs<br/>Chrome and FFmpeg"]
+    V --> N
+    M --> N
+    N --> C["check.py<br/>Whisper, FFmpeg"]
+```
+
+**Walkthrough** (`templates/`): Kokoro voice, Whisper captions, Playwright recordings, Remotion titles, FFmpeg puts them together.
+
+Everything runs on this computer. Only the image service, if you use one, is on the internet.
+
+## What has to be on the computer
+
+| Tool | Needed | Tested with | Licence |
 | :--- | :--- | :--- | :--- |
-| **Node.js** | `>= 22.0.0` | Remotion bundler/renderer, Playwright automation, hybrid orchestrator | MIT |
-| **Python** | `3.10` to `3.13` (isolated `.venv`) | Local neural TTS and Whisper forced alignment | PSF |
-| **FFmpeg / FFprobe** | Latest stable (`brew install ffmpeg`) | PCM decoding, studio vocal mastering (`-16 LUFS`), `xfade`, H.264 muxing, PSNR jitter check | LGPL/GPL |
+| Node.js | 22 or newer | 26.15 | MIT |
+| Python | 3.10 to 3.13. The voice does not install on 3.14 or newer | 3.12.16 | PSF |
+| FFmpeg, ffprobe | with `libx264`, `tmix`, `loudnorm`, `signalstats` | 9.1 (Homebrew) | GPL in this build |
+| Chrome or Playwright's Chromium | either one | Chrome 159 | Chrome: Google's terms, Chromium: BSD-3 |
 
----
+Tested on an Apple M4 with 16 GB. No separate graphics card is needed. Room on the disk: about 340 MB for the voice, 150 MB for Whisper, and 1 to 2 GB per project while you work.
 
-## 2. Local Neural Voiceover & Subtitle Sync (100% Free & Offline)
+## Creative ad
 
-| Component | Package / Model | Role | License |
+| Step | Tool | Tested with | What it does here | Licence |
+| :--- | :--- | :--- | :--- | :--- |
+| Film | HTML, CSS, SVG | | Every picture is a web page drawn for one moment `t` | |
+| Film | `lib/motion.js`, `lib/print.js`, `lib/paper.js` | | Movement and the two built styles, no other library | Apache-2.0, this kit |
+| Film | [GSAP](https://gsap.com) | 3.15.1 | Timeline in the plain starter. The two example films do not need it | [Free "no charge" licence](https://gsap.com/community/standard-license/), not open source |
+| Film | [Bricolage Grotesque](https://fontsource.org/fonts/bricolage-grotesque) | 5.3.2 | Starter font, replace it with the brand's | OFL-1.1 |
+| Product | [Playwright](https://playwright.dev) | 1.66.1 | Sharp captures of the real screens; also opens the film for every tool below | Apache-2.0 |
+| Pictures | [Pillow](https://python-pillow.org), NumPy, SciPy | 13.0, 2.5, 1.18 | Cut-outs with clean edges | MIT-CMU, BSD-3, BSD-3 |
+| Voice | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) | v1.0, 0.6.1 | English voices without internet | Apache-2.0 (model), MIT (code) |
+| Voice | [ONNX Runtime](https://onnxruntime.ai) | 1.32 | Runs the voice model | MIT |
+| Voice | phonemizer, [eSpeak NG](https://github.com/espeak-ng/espeak-ng) | 3.6 | Turns spelling into sounds, installed with kokoro-onnx | GPL-3.0 |
+| Sound | NumPy, SciPy, [SoundFile](https://github.com/bastibe/python-soundfile) | 0.14 | Music, effects and the mix, calculated from nothing | BSD-3 |
+| Render | Chrome and FFmpeg | | Up to 16 pictures per frame become motion blur | as above |
+| Check | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) with `base.en` | 1.2.1 | Writes down what it hears, to test whether people can | MIT |
+
+## Walkthrough
+
+| Tool | Version in `package.json` | What it does here | Licence |
 | :--- | :--- | :--- | :--- |
-| **Kokoro-82M ONNX** | `kokoro-onnx` + `kokoro-v1.0.onnx` (310 MB) + `voices-v1.0.bin` (27 MB) | Expressive local neural TTS with float32 voice-style embedding blending | **Apache-2.0** |
-| **SoundFile + NumPy** | `soundfile`, `numpy` | Blending voice embeddings and writing lossless intermediate WAVs | BSD-3 |
-| **faster-whisper** | `faster-whisper` (`base.en`, `int8`, CPU) | Local word-level forced alignment for verbatim captions and animation beat timestamps | **MIT** |
+| [Remotion](https://www.remotion.dev) | 4.0.289 | Animated titles and captions as pictures | **[Free only for individuals and companies of up to 3 people](https://www.remotion.dev/docs/license).** Larger companies buy a licence |
+| React, TypeScript | 19.1, 5.8 | The scenes for Remotion | MIT, Apache-2.0 |
+| Playwright | 1.51 or newer | Records the real product | Apache-2.0 |
+| Kokoro, faster-whisper, FFmpeg | as above | Voice, captions, cutting and sound | as above |
 
-### Recommended Kokoro-82M Voice Recipes
+## What these licences mean for a finished video
 
-| Character | Embedding Recipe | Suggested Speed | Best For |
-| :--- | :--- | :---: | :--- |
-| Bright & warm young female (default) | `0.55 * af_bella + 0.45 * af_heart` | `1.06` | Technical product demos, SaaS launches, hackathons |
-| Calm warm female | `af_heart` (solo) | `1.04` | Trust/security walkthroughs, executive briefings |
-| Crisp energetic female | `af_bella` (solo) | `1.05` | Fast-paced intro hooks and feature showcases |
-| Authoritative male | `am_michael` (solo) | `1.04` | Deep architecture explainers |
+- You may sell a film made with these tools. Kokoro, Whisper and the kit's own music and effects ask for no credit.
+- **Team of four or more?** Get a Remotion licence for the walkthrough track, or make the video with the ad track, which does not use Remotion.
+- eSpeak NG and most FFmpeg builds are GPL. That matters if you ship the programs themselves inside a product. It does not touch the videos.
+- GSAP allows commercial work. Its licence speaks about websites and digital interfaces and does not mention rendered video, so ask GSAP if a client needs certainty, or use one of the example films, which do without it.
+- A song, a photo or a font brings its own licence. Write it in `brief.md` before you use it.
 
----
+## Voices that worked
 
-## 3. Live Product Capture
-
-| Tool | Version | Role | License |
+| Sounds like | Mix | Speed | Used for |
 | :--- | :--- | :--- | :--- |
-| **Playwright** | `^1.51.1` | Automated `1920x1080` Chromium screen capture with CDP or `storageState` auth | Apache-2.0 |
-| **Chromium** | Playwright-managed cache | Shared browser for both Playwright recording and Remotion headless rendering | BSD-3 |
+| Warm storyteller | `af_heart` 0.75, `af_bella` 0.25 | 0.94 | Ads with a story |
+| Calm and close | `af_heart` | 0.92 to 1.0 | Ads, trust and safety |
+| Bright presenter | `af_bella` 0.55, `af_heart` 0.45 | 1.06 | Walkthroughs |
+| Energetic | `af_bella` | 1.05 | Short openings |
+| Male | `am_michael` | 1.04 | Technical explanations |
 
-Tips:
-- Store auth cookies in `.playwright-auth/state.json` (gitignored) and filter strictly to your target app domains.
-- Apply `115%` CSS zoom during capture so UI labels remain razor-sharp on YouTube.
+## Image services
 
----
+Optional. The example films are drawn in SVG and need none.
 
-## 4. Motion Graphics & Compositing
+- `make_art.py` was written for the Meta image API (`muse-image-2.0`). For another service change its address and model at the top.
+- The key comes from `MODEL_API_KEY` in the environment of one command. Never write it into a file.
+- Prompts leave the computer: no client names, people or unreleased products.
+- Read the service's terms for commercial use, and tell the client which pictures were generated.
 
-| Package | Version | Role |
-| :--- | :--- | :--- |
-| **remotion** | `4.0.289` | React-based programmatic 30fps motion primitives (`spring`, `interpolate`, `Sequence`) |
-| **@remotion/bundler** | `4.0.289` | Webpack bundling for headless compositions |
-| **@remotion/renderer** | `4.0.289` | `renderMedia` (`gl: 'angle'`, `concurrency: 4`) and `renderStill` transparent overlays |
-| **React / TypeScript** | `^19.1.0` / `^5.8.3` | Strongly typed reusable scene components and props |
+## Skills that help
 
-### Creative ad track (`templates/ad/`)
-
-| Tool | Role | License |
-| :--- | :--- | :--- |
-| **GSAP** | Timeline and easing, driven by film time instead of the clock | Free, own "no charge" license |
-| **Playwright + FFmpeg** | Draws every moment and averages up to 16 per frame into motion blur | Apache-2.0, LGPL/GPL |
-| **SciPy + NumPy** | Original music (`score.py`), sound effects from scratch, ducking, tempo detection, cut-outs | BSD-3 |
-| **CSS 3D (`lib/paper.js`)** | Pop-up paper stage with a hero, no 3D library | Apache-2.0, part of this kit |
-| **Bricolage Grotesque** | Starter font, to be replaced with the brand's own | OFL-1.1 |
-
----
-
-## 5. Optional Bespoke Editorial Artwork & Icons
-
-For high-impact intro/outro hero illustrations and 3D dark-glass icons, you can generate assets with any authorized image model (for example Meta AI `muse-image-2.0`, Google Imagen / Nano Banana, or handcrafted vector art).
-
-**Rules when calling external image APIs:**
-- Pass API keys inline in the command environment only (`MODEL_API_KEY="..." python3 ...`). Never persist keys in files or git history.
-- Prompt for pure `#000000` black backgrounds on 3D icons with generous dark margin so `mixBlendMode: 'screen'` plus radial CSS masking removes edges cleanly.
-- Prompt explicitly against text, letters, numbers, logos, and banned colors in generated images.
-- Inspect every generated PNG visually before rendering.
-- For ads, `templates/ad/make_art.py` keeps one style across all pictures and `cut_out.py` removes a flat magenta or green ground.
-- Prompts leave your machine: keep client names, people and unreleased products out of them.
-
----
-
-## 6. Complementary AI Agent Skills
-
-When pairing `demo-video-kit` with AI coding agents, these three skills complement it well without bloating any single skill:
-
-| Skill | Contribution |
-| :--- | :--- |
-| **`craftkit`** | Minimal-diff discipline, verification-first exit gates, direct active prose, zero em-dashes, and secret hygiene |
-| **`frontend-design`** | Distinctive non-templated visual direction, disciplined palette/type hierarchy, avoiding cliché SaaS-card/eyebrow defaults |
-| **`ui-ux-pro-max`** | Color palette selection, font pairing reference, accessibility contrast checking, and visual consistency |
-
-For ads, these public guides are worth reading for ideas. Nothing in this kit needs them, so ask before installing any:
+None of them is needed. Ask before you install one.
 
 | Skill | Good for |
 | :--- | :--- |
-| `heygen-com/hyperframes` (motion graphics, product launch video) | Choreography, pacing and what makes motion feel intended |
-| `remotion-dev/skills@remotion-best-practices` | Films built in React with Remotion |
-| `lottiefiles/motion-design-skill@motion-design` | Easing, timing and motion principles |
-| `coreyhaines31/marketingskills@video` | Hooks, offers and calls to action |
+| `frontend-design`, `ui-ux-pro-max` | A look that is not a template, colours and fonts |
+| `craftkit` | Small, checked changes and plain writing |
+| [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) (Apache-2.0) | Choreography and pacing. Some directing ideas in this kit started there |
+| `remotion-dev/skills@remotion-best-practices` | Films built with Remotion |
+| `lottiefiles/motion-design-skill@motion-design` | Easing and timing |
+| `coreyhaines31/marketingskills@video` | Openings, offers and calls to action |

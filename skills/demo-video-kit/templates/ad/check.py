@@ -13,7 +13,7 @@ import sys
 import numpy as np
 import soundfile as sf
 from faster_whisper import WhisperModel
-from scipy.signal import resample_poly
+from scipy.signal import butter, resample_poly, sosfiltfilt
 
 from lib.cues import HERE, load
 
@@ -59,6 +59,8 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "1
 mix = np.frombuffer(raw, np.float32)
 voice, sr = sf.read(HERE / "audio/voice.wav")
 bed, _ = sf.read(HERE / "audio/bed.wav")
+# Only the range that carries words. A bass drum below it is loud but hides nothing.
+voice, bed = (sosfiltfilt(butter(2, [300, 5000], "band", fs=sr, output="sos"), x, axis=0) for x in (voice, bed))
 whisper = WhisperModel("base.en", compute_type="int8")
 
 
@@ -74,9 +76,10 @@ for line in cues["voice"]["lines"]:
     step = sr // 20
     pairs = [(np.sqrt(np.mean(voice[i : i + step] ** 2)), np.sqrt(np.mean(bed[i : i + step] ** 2))) for i in range(int(start * sr), int(end * sr) - step, step)]
     top = max(p[0] for p in pairs)
-    covered = [start + k / 20 for k, (x, y) in enumerate(pairs) if x > top * 0.2 and x < y]
+    over = [x > top * 0.2 and x < y for x, y in pairs]
+    covered = [start + k / 20 for k in range(len(over) - 2) if all(over[k : k + 3])]  # 0.15 s in a row, about one syllable
     if match(heard, line["text"]) >= 0.8:
-        say(len(covered) <= 2, f"voice {line['id']}", f"\"{heard}\"" + (f"  sound is louder than the voice at {', '.join(f'{t:.2f}' for t in covered)} s" if len(covered) > 2 else ""), soft=True)
+        say(not covered, f"voice {line['id']}", f"\"{heard}\"" + (f"  sound is louder than the voice at {', '.join(f'{t:.2f}' for t in covered)} s" if covered else ""), soft=True)
         continue
     solo = hear(resample_poly(alone, 16000, rate) if rate != 16000 else alone)
     why = "clear on its own, so a sound covers it: move or lower that sound" if match(solo, line["text"]) >= 0.8 else f"also unclear on its own (\"{solo}\"): reword or slow it down. Numbers written as digits are fine"

@@ -46,6 +46,9 @@ tl.fromTo('#t0', { yPercent: 115 }, { yPercent: 0, duration: 0.7, ease: 'power4.
 /* ---------- which world is on screen when ---------- */
 const ON = { s1: [0, DIVE[1]], s2: [DIVE[1], Infinity] };
 
+/** Every scene change: when, and what kind. review.mjs reads it. */
+window.scenes = [{ at: DIVE[1], how: 'match cut' }];
+
 window.render = (t) => {
   tl.time(t, false);
   for (const id in ON) $(`#${id}`).style.display = t >= ON[id][0] && t < ON[id][1] ? '' : 'none';

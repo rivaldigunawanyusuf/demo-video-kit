@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Screen print ride</title>
+<link rel="stylesheet" href="node_modules/@fontsource-variable/bricolage-grotesque/standard.css">
+<style>
+  :root { --night: #1d1647; --cream: #fff1d8; --red: #e8492d; --sun: #f8b62d; --teal: #17807a; --mint: #a5d8c6; --soil: #57290f }
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: var(--night); font-family: 'Bricolage Grotesque Variable', sans-serif; font-weight: 800; letter-spacing: -.03em; color: var(--night) }
+  section { position: absolute; inset: 0; overflow: hidden }
+  .layer { position: absolute; left: 0; top: 0; width: 0; height: 0 }
+  /* printed dots, denser towards the bottom */
+  .dots::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(29,22,71,.2) 0 26%, transparent 29%) 0 0 / 16px 16px; -webkit-mask-image: linear-gradient(transparent 20%, #000) }
+</style>
+<section id="s1" style="background:var(--night)"><div class="layer"></div></section>
+<section id="s2" class="dots" style="background:var(--mint)"><div class="layer"></div></section>
+<section id="s3" class="dots" style="background:var(--sun)"></section>
+<section id="s4a" class="dots" style="background:#3a2a86"></section>
+<section id="s4b" class="dots" style="background:var(--teal)"></section>
+<section id="s4c" class="dots" style="background:var(--mint)"><div class="layer"></div></section>
+<section id="s5" style="background:linear-gradient(#f6a98a,#ffd9a6 58%,var(--cream) 80%)"><div class="layer"></div></section>
+<section id="s6" class="dots" style="background:var(--sun)"></section>
+<script>window.ready = new Promise((ok, no) => { window._ok = ok; window._no = no; });</script>
+<script type="module" src="film.js"></script>
+</html>

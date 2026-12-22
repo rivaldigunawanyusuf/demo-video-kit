@@ -2,6 +2,22 @@
 
 All notable changes to `demo-video-kit` are documented in this file.
 
+## [1.5.0] - 2026-12-22
+
+### Added
+- **A bar to reach**: `npm run review` measures a film against two approved ads before the full render. It reads every text from the pixels (hidden, cut off, too short, too small, too pale), checks pace, voice and scene changes, and draws the three sheets that people have to look at. `references/creative-ads.md` explains the numbers and adds a score card with 10 questions.
+- **Screen print ad style**, complete: `references/ad-style-print.md`, the parts in `templates/ad/lib/print.js` (vehicle with rolling wheels, endless streets, five ways for a word to land, dives, four seams, growing card, pointer) and a finished 29-second film with its own story and score in `templates/ad/examples/print/`.
+- **`templates/setup.sh`**: prepares either track with one command, proves that voice, browser and FFmpeg work, and shares the 340 MB voice model between projects.
+- `templates/ad/brief.md`: a form for story, scenes, facts and rights.
+- Five more failures with their fixes.
+
+### Changed
+- `references/tools-tech-and-skills.md` lists every tool with the tested version, its job, its licence and its source, and says what the licences mean for a finished video.
+- `check.py` compares voice and sound only where words are, and only reports noise that lasts as long as a syllable. Bass drums no longer count as covered speech.
+
+### Fixed
+- Documented that **Remotion is free only for teams of up to three people**. The walkthrough track uses it, the ad track does not.
+
 ## [1.4.0] - 2026-12-22
 
 ### Added

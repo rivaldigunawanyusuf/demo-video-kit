@@ -47,6 +47,9 @@ const last = hero(E, { colour: '#f3b23c', w: 290, h: 265 });
 const JUMP = [{ at: at('3:3'), for: 0.533, high: 150 }];
 const wipe = clouds($('#wipe'), { at: CUT, way: 1 });
 
+/** Every scene change: when, and what kind. review.mjs reads it. */
+window.scenes = [{ at: CUT, how: 'cloud cover' }];
+
 window.render = (t) => {
   const p = twos(t), first = t < CUT;
   $('#s1').style.display = first ? '' : 'none';

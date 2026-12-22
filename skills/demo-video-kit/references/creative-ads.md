@@ -1,6 +1,6 @@
 # Creative ads
 
-How to make a short ad (20 to 60 seconds) that people watch to the end. Everything here was used on two finished ads of about 55 seconds, and each entry in the failure table at the bottom really happened.
+How to make a short ad (20 to 60 seconds) that people watch to the end. Everything here was used on two finished ads of about 55 seconds that their owners approved, and each entry in the failure table at the bottom really happened.
 
 An ad breaks several walkthrough rules on purpose: it has music, sound effects, custom illustration, large motion and its own visual style. It keeps the honesty rules: real product, real claims, safe rights, checked before delivery.
 
@@ -8,10 +8,12 @@ An ad breaks several walkthrough rules on purpose: it has music, sound effects, 
 
 | Style | Feels like | Start with |
 | :--- | :--- | :--- |
-| Screen print | Bold, fast, graphic; flat shapes and big words | `film.html`, `film.js` |
+| Screen print | Bold, fast, graphic; one vehicle drives through flat shapes and big words | `cp -R examples/print/. .`, then read [ad-style-print.md](ad-style-print.md) |
 | Paper world | Warm, funny, moving; a hero with a face in a pop-up book | `cp -R examples/paper/. .`, then read [ad-style-paper.md](ad-style-paper.md) |
 
-A new style is welcome, but give it its own world and materials. Do not mix two.
+The plain `film.html` and `film.js` are a small screen print film with one scene change, for an almost empty start.
+
+The examples show the level to reach, not the story to copy: a client must never get a sunflower because the example has one. A new style is welcome, but give it its own world and materials. Do not mix two.
 
 ## Order of work
 
@@ -19,15 +21,16 @@ Copy `templates/` to `video-studio/`, then work in `video-studio/ad/`. Look at s
 
 | Step | What you do | Command |
 | :--- | :--- | :--- |
-| 1. Story | Write the one-line idea, the object that carries it, and the beats | |
+| 1. Story | Fill in `brief.md`: three ideas, choose one, then the scenes | |
 | 2. Clock | Write your own score (pick the `bpm`), or measure a song you have the rights to | `npm run score`, or `npm run beats -- music/song.mp3` |
 | 3. Voice | Write short lines in `cues.json`, record them, fix the ones that collide | `npm run voice` |
 | 4. Product | Capture real screens, sharp and with their exact place | `node shoot.mjs <url> name=selector` |
 | 5. Art | Generate one consistent set of pictures, cut them out | `make_art.py`, then `cut_out.py` |
 | 6. Film | Build the scenes in `film.html` and `film.js`, checking sheets as you go | `npm run sheet -- out/a.jpg 4 0 1.5 3:2` |
 | 7. Draft | Watch the timing at small size, with sound | `npm run sound`, `npm run draft` |
-| 8. Render | Full quality with motion blur | `npm run render` |
-| 9. Check | Format, loudness, voice, then your own eyes | `npm run check` |
+| 8. Review | Words, pace, voice and scene changes against the approved ads; then score it (below) | `npm run review` |
+| 9. Render | Full quality with motion blur | `npm run render` |
+| 10. Check | Format, loudness, voice, then your own eyes | `npm run check` |
 
 After a late fix, redo only that moment: `node render.mjs --only 18.0-18.7`. If the film changed length, make a new draft first. If a render stops halfway, `node render.mjs --resume` keeps what is done.
 
@@ -145,12 +148,42 @@ Use three to five kinds in one film, each caused by something on screen:
 - Never put a hit on the last syllable of a spoken line. Move the hit or the line by a tenth of a second.
 - Levels: music about 8 dB under the voice while it speaks, effects about 5 dB lower than in the gaps. Finish between -16 and -14 LUFS with peaks under -1 dBTP.
 
+## How good is good enough
+
+Two approved ads in completely different styles had almost the same numbers. `npm run review` measures yours next to them:
+
+| | Approved ads | `review` asks you to look when |
+| :--- | :--- | :--- |
+| Big moments | 4 per 10 s | under 2.5 or over 7 |
+| Longest wait for the next one | 5.5 and 8.3 s | over 9 s |
+| Longest frozen picture | 0.1 and 0.3 s | over 1 s |
+| Voice | 48 and 58% of the time, 90 and 99 words a minute | under 25 or over 70%, over 130 words |
+| Longest pause in the voice | 2.8 and 4.4 s | over 5 s |
+| After the last word | 4.0 and 5.6 s | under 2 or over 7 s |
+
+It also reads every text in the film: is it whole, on screen long enough, big enough for a phone, and strong enough against its ground? Mark a crowd of words that nobody has to read with `data-decor`. Set `window.scenes` in `film.js`, as the examples do, so the scene changes are checked and drawn.
+
+`FAIL` has to be fixed. `LOOK` is a question: fix it, or know why it is right. One of the approved ads got no `FAIL` and seven `LOOK`s. Numbers find mistakes, they do not make a film good. For that, look at `out/review/film.jpg` as if you had never seen it and give each line 0, 1 or 2 points, with the reason:
+
+1. The first frame already shows the hero and makes you wonder something.
+2. A stranger could retell the story from the pictures alone.
+3. One object goes through every scene.
+4. Every scene happens because of the one before.
+5. The real product does something you can see.
+6. There is a moment you have not seen in another ad.
+7. Every scene change is caused by something in the picture.
+8. One message at a time, readable on a phone.
+9. Picture and sound hit together, and it goes almost silent once.
+10. The end answers the beginning and asks the viewer one thing.
+
+**Render at 16 points or more with no zero.** Below that, change the stills and score again. Points go up only when the film changed.
+
 ## Check before you deliver
 
-1. **Whole film, one picture per 0.7 seconds.** Can a stranger tell the story without sound? Is any stretch empty for more than a second?
-2. **Every scene change,** three frames before to six after.
-3. **Full size,** at least one frame per scene. Look at edges, overlaps, cut letters and covered text. Check moving things at the far end of their movement: a jump can cover a sign that was free a moment before.
-4. **Phone width.** Everything meant to be read must be readable.
+1. **`out/review/film.jpg`,** one picture per 0.7 seconds. Is any stretch empty for more than a second?
+2. **`out/review/cuts.jpg`,** three frames before every scene change to six after. Does anything pop in that should arrive?
+3. **Full size,** at least one frame per scene. Look at edges, overlaps and cut letters. Check moving things at the far end of their movement: a jump can cover a sign that was free a moment before.
+4. **`out/review/phone.jpg`,** every text at the width of a phone.
 5. **The finished file,** not only the browser: `node sheet.mjs out/final.jpg 5 --video out/ad.mp4 0 2 4`.
 6. **`npm run check`.** It listens to every line separately, because a long transcript guesses covered words from the context.
 7. **Say what you could not do.** Sound was measured, not heard, so a person has to listen once.
@@ -180,12 +213,17 @@ Deliver as described in [SKILL.md](../SKILL.md). For an ad, also tell the story 
 | A door sinks into its wall | Two pieces at almost the same depth | Put the door inside the wall piece, a few pixels in front |
 | A label is hidden behind the hero | It was placed while the hero stood still | Check it at the top of the jump |
 | The drawn phone screen looks fake | It was drawn | Real captures only, also for labels and documents |
+| A big word is half hidden | The hero drives in front of it | Put the word beside the path; `npm run review` finds it |
+| The hero disappears on a card | Both have the same colour | Every ground gets a colour the hero does not have |
+| Shape jumps in size at a match cut | One of several nested scales was left out | Multiply them all, compare with `~` |
+| New scene looks like a hard cut after a dive | Its floor and shapes are simply there | Let them slide or grow in within 0.4 s |
 | Cursor covers the web address | It stayed after the click | Send it out of the frame |
 
 ## Rights
 
 - Voice: Kokoro-82M, Apache-2.0. Effects and score: made by `sound.py` and `score.py`, no samples.
 - Maps: [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) is public domain, so a real coastline is free to redraw in your own style.
+- Tools and what their licences mean for a video: [tools-tech-and-skills.md](tools-tech-and-skills.md). One matters before you start: Remotion, in the walkthrough track, is only free for teams of up to three.
 - GSAP is free under its own ["no charge" licence](https://gsap.com/standard-license), commercial work included. It is not open source, so install it with npm instead of copying it into a repository.
 - Starter font: Bricolage Grotesque, OFL-1.1. Replace it with the brand's font.
 - Several directing ideas here were learned from the [HyperFrames](https://github.com/heygen-com/hyperframes) guides (Apache-2.0), then tested and rewritten.

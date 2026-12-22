@@ -1,0 +1,60 @@
+{
+  "title": "Screen print ride",
+  "fps": 30,
+  "grid": { "bpm": 100, "start": 0 },
+  "end": "12:0",
+  "music": { "file": "music/score.wav", "firstBeat": 0, "from": 0, "db": -22 },
+  "score": {
+    "parts": [
+      { "from": "0:0", "bars": 2, "chords": "Am F", "play": "pad twinkle", "db": -3 },
+      { "from": "2:0", "bars": 2, "chords": "C G", "play": "arp bass drums shaker" },
+      { "from": "4:0", "bars": 2, "chords": "Am F", "play": "arp bass shaker", "db": -2 },
+      { "from": "6:0", "bars": 2, "chords": "C G", "play": "arp bass drums shaker" },
+      { "from": "8:0", "bars": 1, "chords": "F", "play": "pad", "db": -4 },
+      { "from": "9:0", "bars": 1, "chords": "G", "play": "pad arp", "db": -1 },
+      { "from": "10:0", "bars": 1, "chords": "C", "play": "arp bass drums shaker" },
+      { "from": "11:0", "bars": 1, "chords": "C", "play": "finish" }
+    ],
+    "tunes": [
+      { "on": "kalimba", "notes": "0:0 E5, 0:1.5 A5, 0:3 G5, 1:0 C5, 1:1 F5, 1:2 A5, 2:0 G5, 2:1.5 E5, 2:3 G5, 3:0 D5, 3:1 G5, 3:2 B5, 4:0 A5, 5:0 C6, 5:0.5 A5, 6:0 G5, 6:1 E5, 6:2 C6, 6:3 G5, 7:0 D5, 7:1 G5, 7:2 B5, 7:3 D6" },
+      { "on": "bell", "notes": "8:1.5 A5, 8:2 C6, 8:3 F6, 11:0 C6", "db": -2 },
+      { "on": "kalimba", "notes": "9:0 B5, 9:1 D6, 10:0 E5, 10:1.5 G5, 10:3 C6, 11:0 E6" }
+    ]
+  },
+  "voice": {
+    "style": { "af_heart": 0.75, "af_bella": 0.25 },
+    "say": {},
+    "lines": [
+      { "id": "a1", "at": "0:0.6", "text": "This sunflower has never seen the sun.", "speed": 0.94 },
+      { "id": "a2", "at": "1:2.1", "text": "Let's go find it.", "speed": 0.98 },
+      { "id": "b1", "at": "2:3.2", "text": "Hold tight!", "speed": 1 },
+      { "id": "c1", "at": "4:1.5", "text": "One tap...", "speed": 0.94 },
+      { "id": "c2", "at": "5:0.4", "text": "and it's on its way.", "speed": 0.96 },
+      { "id": "d1", "at": "6:0.1", "text": "Over the bridge,", "speed": 1 },
+      { "id": "d2", "at": "6:2.2", "text": "past the market,", "speed": 1 },
+      { "id": "d3", "at": "7:0.3", "text": "up the hill...", "speed": 0.96 },
+      { "id": "e1", "at": "8:2.4", "text": "There it is.", "speed": 0.9 },
+      { "id": "f1", "at": "10:0.4", "text": "Where will yours go?", "speed": 0.94 }
+    ]
+  },
+  "sounds": [
+    { "at": "1:0", "sound": "thump", "db": -13, "low": 60 },
+    { "at": "2:0", "sound": "whoosh", "db": -8, "length": 0.9, "peak": 0.5 },
+    { "at": "2:2", "sound": "pop", "db": -15, "pitch": 420 },
+    { "at": "2:3", "sound": "thump", "db": -10, "seed": 2 },
+    { "at": "4:0", "sound": "whoosh", "db": -8, "length": 1.5, "peak": 0.95, "seed": 3 },
+    { "at": "4:0.5", "sound": "thump", "db": -9, "low": 44, "seed": 4 },
+    { "at": "5:0", "sound": "click", "db": -9 },
+    { "at": "5:0.1", "sound": "pop", "db": -15, "pitch": 560 },
+    { "at": "6:0", "sound": "whoosh", "db": -10, "length": 0.8, "peak": 0.9, "seed": 5 },
+    { "at": "6:0.3", "sound": "thump", "db": -12, "seed": 6 },
+    { "at": "6:2-0.15", "sound": "whoosh", "db": -16, "length": 0.6, "seed": 7 },
+    { "at": "6:2", "sound": "thump", "db": -15, "high": 210, "seed": 8 },
+    { "at": "7:0", "sound": "whoosh", "db": -13, "length": 0.6, "seed": 9 },
+    { "at": "8:0", "sound": "riser", "db": -13, "length": 1.1 },
+    { "at": "10:0-0.5", "sound": "whoosh", "db": -10, "length": 0.8, "peak": 0.7, "seed": 10 },
+    { "at": "10:2", "sound": "pop", "db": -16 },
+    { "at": "11:0", "sound": "click", "db": -10 },
+    { "at": "11:0.1", "sound": "pop", "db": -15, "pitch": 620 }
+  ]
+}
