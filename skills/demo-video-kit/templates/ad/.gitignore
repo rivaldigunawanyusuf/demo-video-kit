@@ -1,0 +1,8 @@
+node_modules/
+out/
+audio/
+ui/
+music/
+art/*.png
+art/cut/
+__pycache__/

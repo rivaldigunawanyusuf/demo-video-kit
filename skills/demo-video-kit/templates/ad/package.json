@@ -1,0 +1,20 @@
+{
+  "name": "creative-ad",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "beats": "../.venv/bin/python beats.py",
+    "voice": "../.venv/bin/python voice.py",
+    "sheet": "node sheet.mjs",
+    "draft": "node render.mjs --draft",
+    "sound": "../.venv/bin/python sound.py",
+    "render": "node render.mjs",
+    "check": "../.venv/bin/python check.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "gsap": "^3.15.1",
+    "playwright": "^1.51.1"
+  }
+}

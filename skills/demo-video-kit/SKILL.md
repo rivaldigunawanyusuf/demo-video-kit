@@ -1,21 +1,33 @@
 ---
 name: demo-video-kit
-description: Produce broadcast-clean, zero-cost, copyright-safe 1080p product demo videos locally using Kokoro-82M ONNX (Apache-2.0) voiceover, faster-whisper verbatim subtitle alignment, Playwright live screen capture, and a hybrid Remotion + FFmpeg 30fps rendering pipeline. Use on demand when asked to create, re-render, or upgrade a product demo video, hackathon pitch video, or technical walkthrough MP4.
+description: Produce 1080p product videos locally with Kokoro-82M (Apache-2.0) voiceover, in two tracks. Walkthrough - product demo, hackathon pitch or technical walkthrough MP4 with captions, Playwright screen capture and a hybrid Remotion + FFmpeg render. Creative ad - short promo, commercial, launch or teaser film (iklan, promo) with a story, custom illustration, music, sound effects, large motion and real motion blur. Use on demand when asked to create, re-render, or upgrade any of these.
 license: Apache-2.0
 ---
 
 # demo-video-kit Agent Skill
 
-Follow this exact 6-stage pipeline whenever asked to produce or upgrade a product demo video, hackathon pitch video, or technical walkthrough MP4. Consult the bundled references only as needed:
+## Pick the track first
+
+| The user wants | Track | Follow |
+| :--- | :--- | :--- |
+| To show how something works: demo, tutorial, pitch, walkthrough | **Walkthrough** | The 6 stages below |
+| To make people want it: ad, promo, launch film, teaser, "creative", "good motion" | **Creative ad** | [references/creative-ads.md](references/creative-ads.md) with `templates/ad/` |
+
+If it is unclear, ask what the viewer should do after watching: understand it (walkthrough) or want it (ad).
+
+**In a creative ad, these walkthrough rules do not apply:** no background music, the Precision Swiss Blueprint style, mandatory captions, and the ban on camera moves over the interface. **These always apply:** real product and real claims only, clear rights for every sound and picture, API keys in the environment only, no real customer data, and no delivery before the checks pass.
+
+The rest of this file is the walkthrough track. Follow its exact 6-stage pipeline, and consult the bundled references only as needed:
 
 - [references/principles-and-rules.md](references/principles-and-rules.md) (audio-first, sync, hybrid render, jitter, rights, QA invariants)
 - [references/tools-tech-and-skills.md](references/tools-tech-and-skills.md) (runtimes, Kokoro voice recipes, libraries, companion skills)
 - [references/visual-design-system.md](references/visual-design-system.md) ("Precision Swiss Blueprint" anti-slop rules and CSS recipes)
+- [references/creative-ads.md](references/creative-ads.md) (creative ad track: story, motion, scene changes, sound, checks, failure table)
 
 ## Stage 1: Scaffold Isolated Workspace
 1. Copy `templates/` (inside this skill directory) into `<project>/video-studio/` and ensure `.venv/`, `models/`, `node_modules/`, `out/`, `.playwright-auth/`, `.env`, `public/audio/`, and `public/footage/` are gitignored.
-2. Verify `node` (`>= 22`), `python3` (`3.10+`), `ffmpeg`, and `ffprobe` exist on `PATH`.
-3. Create `.venv` and install `requirements.txt` (`kokoro-onnx`, `soundfile`, `faster-whisper`, `numpy`).
+2. Verify `node` (`>= 22`), Python `3.10` to `3.13` (`kokoro-onnx` does not install on newer versions), `ffmpeg`, and `ffprobe` exist on `PATH`.
+3. Create `.venv` and install `requirements.txt` (`kokoro-onnx`, `soundfile`, `faster-whisper`, `numpy`, `scipy`, `pillow`).
 4. Run `npm install` and install Playwright Chromium.
 
 ## Stage 2: Audio-First Narration (`scripts/tts_kokoro.py`)

@@ -9,7 +9,7 @@ Complete catalog of every tool, runtime, library, model, and skill behind `demo-
 | Tool | Recommended Version | Role | License |
 | :--- | :--- | :--- | :--- |
 | **Node.js** | `>= 22.0.0` | Remotion bundler/renderer, Playwright automation, hybrid orchestrator | MIT |
-| **Python** | `3.10+` (isolated `.venv`) | Local neural TTS and Whisper forced alignment | PSF |
+| **Python** | `3.10` to `3.13` (isolated `.venv`) | Local neural TTS and Whisper forced alignment | PSF |
 | **FFmpeg / FFprobe** | Latest stable (`brew install ffmpeg`) | PCM decoding, studio vocal mastering (`-16 LUFS`), `xfade`, H.264 muxing, PSNR jitter check | LGPL/GPL |
 
 ---
@@ -55,6 +55,15 @@ Tips:
 | **@remotion/renderer** | `4.0.289` | `renderMedia` (`gl: 'angle'`, `concurrency: 4`) and `renderStill` transparent overlays |
 | **React / TypeScript** | `^19.1.0` / `^5.8.3` | Strongly typed reusable scene components and props |
 
+### Creative ad track (`templates/ad/`)
+
+| Tool | Role | License |
+| :--- | :--- | :--- |
+| **GSAP** | Timeline and easing, driven by film time instead of the clock | Free, own "no charge" license |
+| **Playwright + FFmpeg** | Draws every moment and averages up to 16 per frame into motion blur | Apache-2.0, LGPL/GPL |
+| **SciPy + NumPy** | Sound effects from scratch, ducking, tempo detection, cut-outs | BSD-3 |
+| **Bricolage Grotesque** | Starter font, to be replaced with the brand's own | OFL-1.1 |
+
 ---
 
 ## 5. Optional Bespoke Editorial Artwork & Icons
@@ -66,6 +75,8 @@ For high-impact intro/outro hero illustrations and 3D dark-glass icons, you can 
 - Prompt for pure `#000000` black backgrounds on 3D icons with generous dark margin so `mixBlendMode: 'screen'` plus radial CSS masking removes edges cleanly.
 - Prompt explicitly against text, letters, numbers, logos, and banned colors in generated images.
 - Inspect every generated PNG visually before rendering.
+- For ads, `templates/ad/make_art.py` keeps one style across all pictures and `cut_out.py` removes a flat magenta ground.
+- Prompts leave your machine: keep client names, people and unreleased products out of them.
 
 ---
 

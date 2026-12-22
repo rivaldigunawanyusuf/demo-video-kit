@@ -1,5 +1,7 @@
 # Engineering Principles & Rules for Automated Demo Videos
 
+> These rules are for the walkthrough track. For ads, see [creative-ads.md](creative-ads.md).
+
 These nine rules come directly from real production failures and fixes encountered while shipping high-stakes product demo videos. Treat them as hard invariants.
 
 ---
@@ -51,7 +53,7 @@ Instead:
 ## Rule 5: Zero-Cost Commercial-Safe Audio & Clean Rights Hygiene
 
 - **Voiceover:** Default to **Kokoro-82M ONNX (Apache-2.0)** running 100% locally. Blending complementary voices (such as `0.55 * af_bella + 0.45 * af_heart`) with light EQ and compression yields warm, expressive presenter quality with zero subscription cost and zero commercial-licensing ambiguity.
-- **Music:** Use **zero background music** by default. This eliminates YouTube Content ID strikes, hackathon disqualifications, and muddy vocal clarity.
+- **Music (walkthroughs):** Use **zero background music** by default. This eliminates YouTube Content ID strikes, hackathon disqualifications, and muddy vocal clarity.
 - **Optional external image APIs:** If you generate editorial artwork with an external API key, pass the key inline in the shell environment only. Never commit or save API keys inside scripts, `.env` files tracked by git, or docs.
 
 ---

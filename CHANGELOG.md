@@ -2,6 +2,20 @@
 
 All notable changes to `demo-video-kit` are documented in this file.
 
+## [1.3.0] - 2026-12-22
+
+### Added
+- **Creative ad track** next to the walkthrough track, with a track choice at the top of `SKILL.md`.
+- `references/creative-ads.md`: order of work, story, truth, look, motion, scene changes, words on screen, product screens, voice, music and effects, final checks, and a table of real failures with their fixes.
+- `templates/ad/`: a working 10-second starter ad and its tools. One `cues.json` holds all times for picture, sound and checks.
+  - `sheet.mjs` (contact sheets, scene changes, phone width), `render.mjs` (quick draft, motion blur from up to 16 moments per frame, `--only` for late fixes).
+  - `beats.py` (tempo and first beat), `voice.py` (one file per line, warns about collisions), `sound.py` (effects made from scratch, ducking, loudness).
+  - `shoot.mjs` (sharp captures of real UI with exact positions), `make_art.py` and `cut_out.py` (one-style illustrations with transparent backgrounds).
+  - `check.py` (format, loudness, black or frozen pictures, and whether each spoken line is understandable in the final mix).
+
+### Fixed
+- Python requirement corrected to `3.10` to `3.13`. `kokoro-onnx` does not install on newer versions.
+
 ## [1.2.0] - 2026-12-20
 
 ### Added

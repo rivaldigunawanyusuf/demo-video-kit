@@ -1,0 +1,11 @@
+{
+  "url": "https://api.meta.ai/v1/images/generations",
+  "model": "muse-image-2.0",
+  "style": "Screen-printed illustration: flat bold shapes, confident thick dark outlines, limited palette of deep ink #14202B, brick red #D6402B, pale sky blue #CFE3F2 and warm white, light halftone grain. No text, no letters, no numbers, no logos, no flags, no brand names, no watermark.",
+  "cutout": "The whole background is one perfectly flat, even, solid magenta #FF00FF with no gradient, no texture and no shadow, so the subject can be cut out. No magenta or pink inside the subject.",
+  "images": {
+    "scooter": { "cutout": true, "prompt": "A delivery scooter seen exactly from the side in strict profile, facing right, complete with generous margin, both wheels the same size on one ground line." },
+    "things": { "cutout": true, "prompt": "A sheet with nine separate objects arranged in a clean three by three grid with wide empty gaps, none touching: a paper map; a camera; a coffee cup; a backpack; an umbrella; a bicycle bell; a postcard; a sun hat; a small potted plant." },
+    "sky": { "prompt": "Wide 16:9 full-bleed morning sky with bold flat sun rays from a low centre point and a few stylised clouds near the top. No sun disc, no city, no people, no ground." }
+  }
+}

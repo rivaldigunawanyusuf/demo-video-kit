@@ -1,9 +1,9 @@
 {
   "name": "demo-video-kit",
   "displayName": "Demo Video Kit",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "logo": "assets/logo.svg",
-  "description": "100% local, zero-cost product demo video production skill and templates: Kokoro-82M (Apache-2.0) voiceover, faster-whisper subtitle alignment, Playwright 1080p capture, and hybrid Remotion + FFmpeg 30fps motion pipeline.",
+  "description": "100% local, zero-cost product demo and creative ad video production skill and templates: Kokoro-82M (Apache-2.0) voiceover, faster-whisper subtitle alignment, Playwright 1080p capture, and hybrid Remotion + FFmpeg 30fps motion pipeline.",
   "author": {
     "name": "Rivaldi Gunawan Yusuf",
     "url": "https://github.com/rivaldigunawanyusuf"

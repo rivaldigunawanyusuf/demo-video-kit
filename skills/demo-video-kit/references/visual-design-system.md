@@ -2,6 +2,8 @@
 
 A sharp, editorial motion design language built for technical software demos that avoids generic AI-generated "slop" aesthetics.
 
+> This style is for the walkthrough track. An ad takes its style from the product and its audience, see [creative-ads.md](creative-ads.md).
+
 ---
 
 ## 1. Non-Negotiable Visual Rules

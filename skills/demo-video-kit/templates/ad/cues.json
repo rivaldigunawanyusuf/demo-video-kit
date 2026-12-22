@@ -1,0 +1,25 @@
+{
+  "title": "Starter ad",
+  "fps": 30,
+  "grid": { "bpm": 100, "start": 0.6 },
+  "end": "4:0",
+  "music": { "file": "", "firstBeat": 0, "from": "0:0", "db": -19 },
+  "voice": {
+    "style": { "af_heart": 1 },
+    "prompt": "",
+    "lines": [
+      { "id": "a1", "at": "0:0-0.2", "text": "One idea...", "speed": 0.94 },
+      { "id": "a2", "at": "1:0-0.1", "text": "moves the whole film.", "speed": 0.98 },
+      { "id": "b1", "at": "2:1-0.1", "text": "Now, make it yours.", "speed": 0.96 }
+    ]
+  },
+  "sounds": [
+    { "at": "0:0", "sound": "thump", "db": -9, "pan": -0.4 },
+    { "at": "0:2", "sound": "thump", "db": -10, "high": 210 },
+    { "at": "1:0", "sound": "thump", "db": -10, "high": 170, "pan": 0.4 },
+    { "at": "1:2", "sound": "whoosh", "db": -10, "length": 1.2, "peak": 0.95 },
+    { "at": "2:0", "sound": "thump", "db": -6, "low": 40, "length": 0.8 },
+    { "at": "2:2.2", "sound": "pop", "db": -17 },
+    { "at": "3:0", "sound": "click", "db": -10 }
+  ]
+}

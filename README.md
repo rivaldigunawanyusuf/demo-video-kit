@@ -1,6 +1,6 @@
 # demo-video-kit
 
-**100% local, zero-cost, copyright-safe product demo video production skill & plugin (`v1.2.0`)** powered by **Kokoro-82M ONNX (Apache-2.0)** voiceover, **faster-whisper** verbatim subtitle alignment, **Playwright** 1080p live screen capture, and a **hybrid Remotion + FFmpeg** 30fps motion pipeline.
+**100% local, zero-cost, copyright-safe product demo and creative ad video production skill & plugin (`v1.3.0`)** powered by **Kokoro-82M ONNX (Apache-2.0)** voiceover, **faster-whisper** verbatim subtitle alignment, **Playwright** 1080p live screen capture, and a **hybrid Remotion + FFmpeg** 30fps motion pipeline.
 
 Designed to load **strictly on demand** (zero always-on rule overhead) across **Antigravity**, **Claude Code**, **Codex**, and any `SKILL.md`-compatible agent.
 
@@ -10,6 +10,7 @@ Designed to load **strictly on demand** (zero always-on rule overhead) across **
 
 - [Agent Skill (`SKILL.md`)](skills/demo-video-kit/SKILL.md)
 - [Engineering Principles & Rules](skills/demo-video-kit/references/principles-and-rules.md)
+- [Creative Ads Guide](skills/demo-video-kit/references/creative-ads.md)
 - [Tools, Tech Stack & Companion Skills](skills/demo-video-kit/references/tools-tech-and-skills.md)
 - [Visual Design System ("Precision Swiss Blueprint")](skills/demo-video-kit/references/visual-design-system.md)
 - [Starter Templates (`templates/`)](skills/demo-video-kit/templates/)
@@ -19,7 +20,16 @@ Designed to load **strictly on demand** (zero always-on rule overhead) across **
 
 ---
 
-## Pipeline Architecture
+## Two Tracks
+
+| Track | For | Looks and sounds like | Start with |
+| :--- | :--- | :--- | :--- |
+| **Walkthrough** | Demos, pitches, tutorials (minutes) | Calm, captioned, no music, real recordings | `templates/` |
+| **Creative ad** | Promos, launches, teasers (20 to 60 seconds) | A story with illustration, music, effects and motion blur | `templates/ad/` |
+
+---
+
+## Pipeline Architecture (Walkthrough)
 
 ```mermaid
 flowchart LR
@@ -92,7 +102,21 @@ npm run render       # Build 1920x1080 @ 30fps H.264 MP4 via hybrid Remotion + F
 npm run audit        # Run ffprobe, PSNR jitter check, and extract spot-check frames
 ```
 
-Requires **Node.js `>= 22`**, **Python `3.10+`**, and **`ffmpeg` / `ffprobe`** on `PATH`.
+Requires **Node.js `>= 22`**, **Python `3.10` to `3.13`**, and **`ffmpeg` / `ffprobe`** on `PATH`.
+
+### Quickstart: Creative Ad
+
+```bash
+# After steps 1 and 2 above:
+cd ad
+npm install
+npx playwright install chromium
+
+npm run voice                                # Record the lines in cues.json
+npm run sheet -- out/a.jpg 4 --every 0.7     # Look at stills of the whole film
+npm run sound && npm run draft               # Quick preview with sound
+npm run render && npm run check              # Final file in out/ad.mp4
+```
 
 ---
 
@@ -102,6 +126,10 @@ Once installed or symlinked, invoke the skill naturally in any agent session:
 
 > Use `demo-video-kit` to build a `< 5:00` 1080p product demo video for this project using local Kokoro-82M (Apache-2.0) narration (`af_bella` 55% + `af_heart` 45%), Whisper-aligned verbatim captions, Playwright live screen captures, branded frame-0 cover, zero rounded capsule pills, pixel-locked zero-jitter footage, and the `audit_video.mjs` gate.
 
+For an ad:
+
+> Use `demo-video-kit` to make a creative 45-second ad for this product: one story, one object that carries it, custom illustrations, music, and the real interface.
+
 ---
 
 ## Repository Structure
@@ -109,17 +137,19 @@ Once installed or symlinked, invoke the skill naturally in any agent session:
 ```text
 .
 ├── .claude-plugin/
-│   └── plugin.json                          # Claude Code plugin manifest (v1.1.0)
+│   └── plugin.json                          # Claude Code plugin manifest
 ├── assets/
 │   └── logo.svg                             # Neutral plugin emblem
 ├── skills/
 │   └── demo-video-kit/
 │       ├── SKILL.md                         # On-demand agent skill specification
 │       ├── references/
+│       │   ├── creative-ads.md              # Creative ad track: story, motion, sound & checks
 │       │   ├── principles-and-rules.md      # Audio-first, sync, render, jitter & QA laws
 │       │   ├── tools-tech-and-skills.md     # Full catalog of tools, models & skills
 │       │   └── visual-design-system.md      # "Precision Swiss Blueprint" anti-slop rules
 │       └── templates/
+│           ├── ad/                          # Creative ad starter film and its tools
 │           ├── package.json
 │           ├── requirements.txt
 │           ├── tsconfig.json
@@ -142,7 +172,7 @@ Once installed or symlinked, invoke the skill naturally in any agent session:
 ├── CHANGELOG.md
 ├── LICENSE                                  # Verbatim Apache License 2.0
 ├── README.md
-└── plugin.json                              # Primary plugin manifest (v1.1.0)
+└── plugin.json                              # Primary plugin manifest
 ```
 
 ---
