@@ -10,12 +10,15 @@ All notable changes to `demo-video-kit` are documented in this file.
 - **`templates/setup.sh`**: prepares either track with one command, proves that voice, browser and FFmpeg work, and shares the 340 MB voice model between projects.
 - `templates/ad/brief.md`: a form for story, scenes, facts and rights.
 - Five more failures with their fixes.
+- `lib/motion.js`: easing, keyframes, hops and the stop-motion clock, shared by all ad styles.
 
 ### Changed
+- **Every rule has one home.** `SKILL.md` only picks the track and holds the rules both tracks share (half as long as before). The walkthrough rules, which were written twice with different numbers, are now in `references/walkthrough.md`.
 - `references/tools-tech-and-skills.md` lists every tool with the tested version, its job, its licence and its source, and says what the licences mean for a finished video.
 - `check.py` compares voice and sound only where words are, and only reports noise that lasts as long as a syllable. Bass drums no longer count as covered speech.
 
 ### Fixed
+- The voice download continues after a broken connection instead of starting again at zero.
 - Documented that **Remotion is free only for teams of up to three people**. The walkthrough track uses it, the ad track does not.
 
 ## [1.4.0] - 2026-12-22

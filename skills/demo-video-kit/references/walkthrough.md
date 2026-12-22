@@ -2,6 +2,8 @@
 
 How to make a calm, captioned video that shows how a product works: a demo, a tutorial, a pitch. Every rule comes from a real failure, and the numbers match the scripts in `templates/scripts/`. For an ad, read [creative-ads.md](creative-ads.md) instead.
 
+> The titles are made with Remotion, which is free only for teams of up to three people. For a larger team, see [the licence notes](tools-tech-and-skills.md#what-these-licences-mean-for-a-finished-video) first.
+
 ## Order of work
 
 Audio comes first, because everything else takes its length from it.

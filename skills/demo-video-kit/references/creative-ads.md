@@ -221,9 +221,7 @@ Deliver as described in [SKILL.md](../SKILL.md). For an ad, also tell the story 
 
 ## Rights
 
-- Voice: Kokoro-82M, Apache-2.0. Effects and score: made by `sound.py` and `score.py`, no samples.
+- Voice, effects and score are free to use without credit: Kokoro-82M is Apache-2.0, and `sound.py` and `score.py` calculate every sound.
 - Maps: [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) is public domain, so a real coastline is free to redraw in your own style.
-- Tools and what their licences mean for a video: [tools-tech-and-skills.md](tools-tech-and-skills.md). One matters before you start: Remotion, in the walkthrough track, is only free for teams of up to three.
-- GSAP is free under its own ["no charge" licence](https://gsap.com/standard-license), commercial work included. It is not open source, so install it with npm instead of copying it into a repository.
-- Starter font: Bricolage Grotesque, OFL-1.1. Replace it with the brand's font.
+- Everything else, including GSAP, fonts and image services: [tools-tech-and-skills.md](tools-tech-and-skills.md).
 - Several directing ideas here were learned from the [HyperFrames](https://github.com/heygen-com/hyperframes) guides (Apache-2.0), then tested and rewritten.

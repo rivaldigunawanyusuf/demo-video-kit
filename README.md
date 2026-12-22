@@ -1,6 +1,6 @@
 # demo-video-kit
 
-**100% local, zero-cost, copyright-safe product demo and creative ad video production skill & plugin (`v1.4.0`)** powered by **Kokoro-82M ONNX (Apache-2.0)** voiceover, **faster-whisper** verbatim subtitle alignment, **Playwright** 1080p live screen capture, and a **hybrid Remotion + FFmpeg** 30fps motion pipeline.
+**An agent skill that makes finished 1080p product videos on your own computer (`v1.5.0`).** It writes, voices, animates, scores and checks two kinds of film: calm product walkthroughs, and short creative ads with a story, a character and original music. No subscriptions, no stock media.
 
 Designed to load **strictly on demand** (zero always-on rule overhead) across **Antigravity**, **Claude Code**, **Codex**, and any `SKILL.md`-compatible agent.
 
@@ -11,8 +11,9 @@ Designed to load **strictly on demand** (zero always-on rule overhead) across **
 - [Agent Skill (`SKILL.md`)](skills/demo-video-kit/SKILL.md)
 - [Walkthrough Guide](skills/demo-video-kit/references/walkthrough.md)
 - [Creative Ads Guide](skills/demo-video-kit/references/creative-ads.md)
-- [Ad Style: Paper World](skills/demo-video-kit/references/ad-style-paper.md)
-- [Tools, Tech Stack & Companion Skills](skills/demo-video-kit/references/tools-tech-and-skills.md)
+  - [Ad Style: Screen Print](skills/demo-video-kit/references/ad-style-print.md)
+  - [Ad Style: Paper World](skills/demo-video-kit/references/ad-style-paper.md)
+- [Tools, Versions & Licences](skills/demo-video-kit/references/tools-tech-and-skills.md)
 - [Visual Design System ("Precision Swiss Blueprint")](skills/demo-video-kit/references/visual-design-system.md)
 - [Starter Templates (`templates/`)](skills/demo-video-kit/templates/)
 - [Installation (Multi-Agent)](#installation)
@@ -26,21 +27,9 @@ Designed to load **strictly on demand** (zero always-on rule overhead) across **
 | Track | For | Looks and sounds like | Start with |
 | :--- | :--- | :--- | :--- |
 | **Walkthrough** | Demos, pitches, tutorials (minutes) | Calm, captioned, no music, real recordings | `templates/` |
-| **Creative ad** | Promos, launches, teasers (20 to 60 seconds) | A story with illustration, music, effects and motion blur | `templates/ad/` |
+| **Creative ad** | Promos, launches, teasers (20 to 60 seconds) | A story with illustration, original music, effects and motion blur | `templates/ad/` |
 
----
-
-## Pipeline Architecture (Walkthrough)
-
-```mermaid
-flowchart LR
-    A["VO_SCRIPT.json"] --> B["Kokoro-82M ONNX (Apache-2.0)<br/>+ FFmpeg -16 LUFS"]
-    B --> C["faster-whisper<br/>Forced Alignment (+0.12s)"]
-    D["Playwright 1920x1080<br/>Live Product Capture"] --> E["Hybrid Render<br/>Remotion GPU + FFmpeg"]
-    C --> E
-    F["Optional Editorial Art<br/>& 3D Icons"] --> E
-    E --> G["Final H.264 MP4<br/>+ Automated QA Gate"]
-```
+**Licence note:** the walkthrough track uses Remotion, which is free only for teams of up to three people. The ad track does not use it. See [what the licences mean](skills/demo-video-kit/references/tools-tech-and-skills.md#what-these-licences-mean-for-a-finished-video).
 
 ---
 
@@ -80,46 +69,37 @@ To update later, run `git pull --ff-only origin main` inside your clone.
 
 ---
 
-## Quickstart (Copy Template into Any Project)
+## Quickstart
+
+You need Node.js 22 or newer, Python 3.10 to 3.13, and FFmpeg. `setup.sh` checks them and installs the rest.
 
 ```bash
-# 1. Copy starter workspace into your project (keep it gitignored if private)
 cp -R skills/demo-video-kit/templates video-studio
 cd video-studio
-
-# 2. Install Python TTS + Whisper alignment inside an isolated venv
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-
-# 3. Install Node dependencies (Remotion + Playwright)
-npm install
-npx playwright install chromium
-
-# 4. Edit src/VO_SCRIPT.json, drop your logo at public/brand/logo.png, then run:
-npm run tts          # Synthesize Kokoro-82M Apache-2.0 voiceover + audition samples
-npm run align        # Align verbatim Whisper subtitles and beat timestamps
-# Record public/footage/clip_02.mp4 .. (or customize scripts/record_playwright.example.mjs)
-npm run render       # Build 1920x1080 @ 30fps H.264 MP4 via hybrid Remotion + FFmpeg
-npm run audit        # Run ffprobe, PSNR jitter check, and extract spot-check frames
 ```
 
-Requires **Node.js `>= 22`**, **Python `3.10` to `3.13`**, and **`ffmpeg` / `ffprobe`** on `PATH`.
-
-### Quickstart: Creative Ad
+### Creative ad
 
 ```bash
-# After steps 1 and 2 above:
+bash setup.sh ad
 cd ad
-npm install
-npx playwright install chromium
+cp -R examples/paper/. .          # or examples/print/. for the screen print style
 
-npm run voice                                # Record the lines in cues.json
-npm run sheet -- out/a.jpg 4 --every 0.7     # Look at stills of the whole film
-npm run sound && npm run draft               # Music, effects and a quick preview
-npm run render && npm run check              # Final file in out/ad.mp4
+npm run voice                     # record the lines in cues.json
+npm run sound && npm run draft    # music, effects and a quick preview
+npm run review                    # words, pace and scene changes, next to two approved ads
+npm run render && npm run check   # the finished film is out/ad.mp4
 ```
 
-For a pop-up paper world with a character and its own music, run `cp -R examples/paper/. .` before `npm run voice`.
+### Walkthrough
+
+```bash
+bash setup.sh walkthrough
+# write src/VO_SCRIPT.json (start from the example), put your logo at public/brand/logo.png
+npm run tts && npm run align      # voice, then captions that follow it
+# record your product into public/footage/ (see scripts/record_playwright.example.mjs)
+npm run render && npm run audit
+```
 
 ---
 
@@ -127,11 +107,11 @@ For a pop-up paper world with a character and its own music, run `cp -R examples
 
 Once installed or symlinked, invoke the skill naturally in any agent session:
 
-> Use `demo-video-kit` to build a `< 5:00` 1080p product demo video for this project using local Kokoro-82M (Apache-2.0) narration (`af_bella` 55% + `af_heart` 45%), Whisper-aligned verbatim captions, Playwright live screen captures, branded frame-0 cover, zero rounded capsule pills, pixel-locked zero-jitter footage, and the `audit_video.mjs` gate.
+> Use `demo-video-kit` to make a 4-minute walkthrough of this project for a competition: real screens, captions, and our logo on the first frame.
 
 For an ad:
 
-> Use `demo-video-kit` to make a creative 45-second ad for this product: one story, one object that carries it, custom illustrations, music, and the real interface.
+> Use `demo-video-kit` to make a creative 45-second ad for this product. Give me three ideas first.
 
 ---
 
@@ -148,13 +128,16 @@ For an ad:
 │       ├── SKILL.md                         # On-demand agent skill specification
 │       ├── references/
 │       │   ├── ad-style-paper.md            # Ad style: pop-up paper world with a hero
-│       │   ├── creative-ads.md              # Creative ad track: story, motion, sound & checks
-│       │   ├── tools-tech-and-skills.md     # Full catalog of tools, models & skills
+│       │   ├── ad-style-print.md            # Ad style: screen print with a vehicle
+│       │   ├── creative-ads.md              # Creative ad track: story, motion, sound, score card & checks
+│       │   ├── tools-tech-and-skills.md     # Every tool: version, job and licence
 │       │   ├── visual-design-system.md      # Walkthrough look: "Precision Swiss Blueprint"
 │       │   └── walkthrough.md               # Walkthrough track: script, voice, captions, footage, render & checks
 │       └── templates/
 │           ├── ad/                          # Creative ad starter film and its tools
-│           │   └── examples/paper/          # Second starter: paper world with original music
+│           │   ├── brief.md                 # Form for story, scenes, facts and rights
+│           │   └── examples/                # Two finished films: paper and print
+│           ├── setup.sh                     # Installs and tests one track
 │           ├── package.json
 │           ├── requirements.txt
 │           ├── tsconfig.json

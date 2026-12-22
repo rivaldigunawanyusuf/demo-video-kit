@@ -13,7 +13,7 @@ Makes finished 1080p product videos on this computer. This page helps you choose
 | The user wants | Track | Read | Work in |
 | :--- | :--- | :--- | :--- |
 | To show how something works: demo, tutorial, pitch, walkthrough | **Walkthrough** (minutes, calm, captions, no music) | [walkthrough.md](references/walkthrough.md), then [visual-design-system.md](references/visual-design-system.md) for the look | `video-studio/` |
-| To make people want it: ad, promo, launch, teaser, iklan, "creative", "good motion" | **Creative ad** (20 to 60 seconds, a story, music, big motion) | [creative-ads.md](references/creative-ads.md), then the guide of the style you choose there | `video-studio/ad/` |
+| To make people want it: ad, promo, launch, teaser, iklan, "creative", "good motion" | **Creative ad** (20 to 60 seconds, a story, music, big motion) | [creative-ads.md](references/creative-ads.md), then the guide of the style you choose there: [print](references/ad-style-print.md) or [paper](references/ad-style-paper.md) | `video-studio/ad/` |
 
 If it is unclear, ask what the viewer should do afterwards: understand it, or want it. The two tracks have different rules on music, captions, style and camera moves, so do not mix them.
 
@@ -22,9 +22,8 @@ For versions, licences, voices or image services, look things up in [tools-tech-
 ## Set up
 
 1. Copy `templates/` from this skill to `<project>/video-studio/`. If that folder exists, look first and never overwrite footage, audio or finished videos.
-2. Check for Node 22 or newer, Python 3.10 to 3.13, `ffmpeg` and `ffprobe`.
-3. In `video-studio/`: create `.venv` and install `requirements.txt`. Then run `npm install` and `npx playwright install chromium` in the folder of your track.
-4. Make sure git ignores `.venv/`, `models/`, `node_modules/`, `out/`, `.playwright-auth/`, `.env`, `public/audio/` and `public/footage/`.
+2. In `video-studio/` run `bash setup.sh ad` or `bash setup.sh walkthrough`. It installs what the track needs, proves that voice, browser and FFmpeg work, and says what is missing. The first time it downloads a voice of 340 MB; if that breaks off, run it again and it continues.
+3. If the project already has a `.gitignore` in that folder, make sure it covers `.venv/`, `models`, `node_modules/`, `out/`, `.playwright-auth/`, `.env`, `public/audio/` and `public/footage/`.
 
 ## Always
 

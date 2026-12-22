@@ -13,6 +13,8 @@ import json
 import re
 import shutil
 import subprocess
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -40,15 +42,33 @@ DEFAULT_PRONUNCIATIONS: dict[str, str] = {
 
 
 def download_file(url: str, dest: Path) -> None:
+    """Large files on a slow line break off now and then, so carry on from where it stopped."""
     if dest.exists() and dest.stat().st_size > 100_000:
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
-    print(f"[tts] Downloading {dest.name} ...")
-    req = urllib.request.Request(url, headers={"User-Agent": "demo-video-kit/1.0"})
-    with urllib.request.urlopen(req, timeout=300) as resp, tmp.open("wb") as fh:
-        shutil.copyfileobj(resp, fh)
-    tmp.replace(dest)
+    for attempt in range(1, 9):
+        have = tmp.stat().st_size if tmp.exists() else 0
+        headers = {"User-Agent": "demo-video-kit"} | ({"Range": f"bytes={have}-"} if have else {})
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as resp:
+                if have and resp.status != 206:  # the server starts over, so do we
+                    have = 0
+                total = have + int(resp.headers["Content-Length"])
+                print(f"[tts] {dest.name}: {have >> 20} of {total >> 20} MB, downloading ...", flush=True)
+                with tmp.open("ab" if have else "wb") as fh:
+                    shutil.copyfileobj(resp, fh)
+            if tmp.stat().st_size == total:
+                tmp.replace(dest)
+                return
+        except urllib.error.HTTPError as e:
+            if e.code != 416:
+                raise
+            tmp.unlink()  # the part does not fit this file
+        except OSError as e:
+            print(f"[tts] {dest.name}: {e}, trying again ({attempt} of 8)", flush=True)
+            time.sleep(2 * attempt)
+    raise SystemExit(f"Could not download {dest.name}. Run the same command again, it continues from {tmp}.")
 
 
 def apply_pronunciations(text: str, mapping: dict[str, str]) -> str:

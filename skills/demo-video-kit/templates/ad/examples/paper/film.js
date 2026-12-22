@@ -41,7 +41,7 @@ floor(E, { w: 7000, d: 3000, colour: '#f1d9ac', z: 700 });
 const card = [
   cut(E, SUN, { w: 860, h: 860, x: 600, y: 120, z: -780, at: at('3:0.2'), shadow: 0 }),
   letters(E, 'Your story', { size: 190, x: -800, y: -330, at: at('3:0.6'), colour: '#1d2433', side: '#c9b68f', font: FONT }),
-  letters(E, 'goes here.', { size: 190, x: -800, y: -130, at: at('3:1.4'), colour: '#f2674a', side: '#b8432b', font: FONT }),
+  letters(E, 'goes here.', { size: 190, x: -800, y: -130, at: at('3:1.4'), colour: '#dd4a2c', side: '#a5371f', font: FONT }),
 ];
 const last = hero(E, { colour: '#f3b23c', w: 290, h: 265 });
 const JUMP = [{ at: at('3:3'), for: 0.533, high: 150 }];
