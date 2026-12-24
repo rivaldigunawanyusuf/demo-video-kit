@@ -64,6 +64,16 @@ Tested on an Apple M4 with 16 GB. No separate graphics card is needed. Room on t
 | Playwright | 1.51 or newer | Records the real product | Apache-2.0 |
 | Kokoro, faster-whisper, FFmpeg | as above | Voice, captions, cutting and sound | as above |
 
+## Clips
+
+`get-helpers.sh` downloads these at fixed versions into `~/.cache/demo-video-kit/skills/`. They are not part of this repository.
+
+| Helper | What it does here | Licence |
+| :--- | :--- | :--- |
+| [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) 4.40.44 | Cuts, 9:16, pauses, loudness, checks | MIT |
+| [remotion-captions, remotion-best-practices](https://github.com/remotion-dev/skills) 4.0.551 | Animated captions | None stated in the repository, so never copy these files into this kit |
+| faster-whisper with `large-v3-turbo` | Transcript with a time for every word. 29 seconds of sound took 13 seconds on an M4 | MIT |
+
 ## What these licences mean for a finished video
 
 - You may sell a film made with these tools. Kokoro, Whisper and the kit's own music and effects ask for no credit.
@@ -100,6 +110,5 @@ None of them is needed. Ask before you install one.
 | `frontend-design`, `ui-ux-pro-max` | A look that is not a template, colours and fonts |
 | `craftkit` | Small, checked changes and plain writing |
 | [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) (Apache-2.0) | Choreography and pacing. Some directing ideas in this kit started there |
-| `remotion-dev/skills@remotion-best-practices` | Films built with Remotion |
 | `lottiefiles/motion-design-skill@motion-design` | Easing and timing |
 | `coreyhaines31/marketingskills@video` | Openings, offers and calls to action |
