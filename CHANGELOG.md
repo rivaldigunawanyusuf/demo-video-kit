@@ -2,6 +2,12 @@
 
 All notable changes to `demo-video-kit` are documented in this file.
 
+## [Unreleased]
+
+### Added
+- **Clips track**: `references/clipping.md`, for short vertical clips from a long video. First version, captions are not proven on a real clip yet.
+- `get-helpers.sh` downloads ffmpeg-skill and two Remotion skills at fixed versions into the kit's cache folder. They load only when the clips guide asks for them.
+
 ## [1.5.0] - 2026-12-22
 
 ### Added

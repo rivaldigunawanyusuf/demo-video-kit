@@ -13,6 +13,7 @@ Designed to load **strictly on demand** (zero always-on rule overhead) across **
 - [Creative Ads Guide](skills/demo-video-kit/references/creative-ads.md)
   - [Ad Style: Screen Print](skills/demo-video-kit/references/ad-style-print.md)
   - [Ad Style: Paper World](skills/demo-video-kit/references/ad-style-paper.md)
+- [Clips Guide](skills/demo-video-kit/references/clipping.md)
 - [Tools, Versions & Licences](skills/demo-video-kit/references/tools-tech-and-skills.md)
 - [Visual Design System ("Precision Swiss Blueprint")](skills/demo-video-kit/references/visual-design-system.md)
 - [Starter Templates (`templates/`)](skills/demo-video-kit/templates/)
@@ -22,14 +23,15 @@ Designed to load **strictly on demand** (zero always-on rule overhead) across **
 
 ---
 
-## Two Tracks
+## Three Tracks
 
 | Track | For | Looks and sounds like | Start with |
 | :--- | :--- | :--- | :--- |
 | **Walkthrough** | Demos, pitches, tutorials (minutes) | Calm, captioned, no music, real recordings | `templates/` |
 | **Creative ad** | Promos, launches, teasers (20 to 60 seconds) | A story with illustration, original music, effects and motion blur | `templates/ad/` |
+| **Clips** (new) | Shorts and Reels from a long video (20 to 60 seconds each) | Vertical, captioned, cut from real footage | `get-helpers.sh` |
 
-**Licence note:** the walkthrough track uses Remotion, which is free only for teams of up to three people. The ad track does not use it. See [what the licences mean](skills/demo-video-kit/references/tools-tech-and-skills.md#what-these-licences-mean-for-a-finished-video).
+**Licence note:** the walkthrough and clips tracks use Remotion, which is free only for teams of up to three people. The ad track does not use it. See [what the licences mean](skills/demo-video-kit/references/tools-tech-and-skills.md#what-these-licences-mean-for-a-finished-video).
 
 ---
 
@@ -126,9 +128,11 @@ For an ad:
 ├── skills/
 │   └── demo-video-kit/
 │       ├── SKILL.md                         # On-demand agent skill specification
+│       ├── get-helpers.sh                   # Downloads the helper skills for clips
 │       ├── references/
 │       │   ├── ad-style-paper.md            # Ad style: pop-up paper world with a hero
 │       │   ├── ad-style-print.md            # Ad style: screen print with a vehicle
+│       │   ├── clipping.md                  # Clips track: choosing moments, framing, captions, sound
 │       │   ├── creative-ads.md              # Creative ad track: story, motion, sound, score card & checks
 │       │   ├── tools-tech-and-skills.md     # Every tool: version, job and licence
 │       │   ├── visual-design-system.md      # Walkthrough look: "Precision Swiss Blueprint"
